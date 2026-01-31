@@ -264,7 +264,7 @@ export const testimonials: Testimonial[] = [
       name: 'Citra Lestari',
       role: 'Mahasiswi',
       avatarUrl: 'https://randomuser.me/api/portraits/women/44.jpg',
-      comment: 'Mau kasih ulasan dari Jepara nih! Jujur harga di sini standar, tapi yang juara itu kemudahan sewanya. Saya sempat upgrade unit dan langsung dikasih. Paling puas karena bisa balikkin motor sampai malam setelah seharian muter-muter Semarang.',
+      comment: 'Mau kasih ulasan dari Jepara nih! Jujur harga di sini standar, tapi yang juara itu kemudahan sewanya. Saya sempat upgrade unit dan langsung dikasih. Paling puas karena bisa balikkin motor sampai malam setelah seharian muter-muter Jakarta.',
     },
     {
       name: 'David Wilson',
@@ -282,6 +282,6 @@ export const testimonials: Testimonial[] = [
       name: 'Eko Prasetyo',
       role: 'Pengusaha',
       avatarUrl: 'https://randomuser.me/api/portraits/men/86.jpg',
-      comment: "Pilihan motornya banyak banget jadi bisa pilih yang paling cocok. Adminnya komunikatif dan cepat tanggap kalau ditanya-tanya. Pokoknya recommended buat yang butuh motor mendadak di Semarang.",
+      comment: "Pilihan motornya banyak banget jadi bisa pilih yang paling cocok. Adminnya komunikatif dan cepat tanggap kalau ditanya-tanya. Pokoknya recommended buat yang butuh motor mendadak di Cengkareng.",
     },
 ];

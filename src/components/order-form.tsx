@@ -35,7 +35,7 @@ export function OrderForm() {
       ktpOrigin: '',
       currentDomicile: '',
       workLocation: '',
-      workDurationInJakarta: '',
+      workDuration: '',
       desiredMotor: undefined,
       rentalStartDate: undefined,
       rentalStartTime: undefined,
@@ -62,7 +62,7 @@ export function OrderForm() {
 
 
   const workLocation = form.watch('workLocation');
-  const showWorkDuration = workLocation && workLocation.toLowerCase().includes('semarang');
+  const showWorkDuration = workLocation && workLocation.toLowerCase().includes('cengkareng');
   const rentalStartDate = form.watch('rentalStartDate');
 
   const timeOptions = Array.from({ length: (21 - 5) + 1 }, (_, i) => {
@@ -82,7 +82,7 @@ export function OrderForm() {
         ktpOrigin: data.ktpOrigin,
         currentDomicile: data.currentDomicile,
         workLocation: data.workLocation,
-        workDurationInJakarta: data.workDurationInJakarta,
+        workDuration: data.workDuration,
         desiredMotor: data.desiredMotor,
         rentalStartDate: format(data.rentalStartDate, 'dd MMMM yyyy', { locale: id }),
         rentalStartTime: data.rentalStartTime,
@@ -170,7 +170,7 @@ export function OrderForm() {
             <FormItem className={itemGridStyles}>
               <FormLabel className={labelStyles}>Domisili</FormLabel>
               <FormControl className="md:col-span-3">
-                <Input placeholder="cth: Semarang Tengah" {...field} className={inputStyles} />
+                <Input placeholder="cth: Cengkareng Timur" {...field} className={inputStyles} />
               </FormControl>
               <FormMessage className={messageStyles} />
             </FormItem>
@@ -183,7 +183,7 @@ export function OrderForm() {
             <FormItem className={itemGridStyles}>
               <FormLabel className={labelStyles}>Lokasi Kerja</FormLabel>
               <FormControl className="md:col-span-3">
-                <Input placeholder="cth: Semarang Barat" {...field} className={inputStyles} />
+                <Input placeholder="cth: Cengkareng Barat" {...field} className={inputStyles} />
               </FormControl>
               <FormMessage className={messageStyles} />
             </FormItem>
@@ -200,10 +200,10 @@ export function OrderForm() {
             >
               <FormField
                 control={form.control}
-                name="workDurationInJakarta"
+                name="workDuration"
                 render={({ field }) => (
                   <FormItem className={itemGridStyles}>
-                    <FormLabel className={labelStyles}>Lama di Semarang</FormLabel>
+                    <FormLabel className={labelStyles}>Lama di Cengkareng</FormLabel>
                     <FormControl className="md:col-span-3">
                       <Input placeholder="cth: 2 tahun" {...field} className={inputStyles} />
                     </FormControl>
@@ -416,7 +416,7 @@ export function OrderForm() {
               <FormLabel className={labelStyles}>Tujuan (Tempat)</FormLabel>
               <FormControl className="md:col-span-3">
                 <Textarea
-                  placeholder="cth: Simpang Lima, Lawang Sewu, kantor di Pandanaran"
+                  placeholder="cth: PIK, Puri Indah, kantor di Daan Mogot"
                   {...field}
                   className={inputStyles}
                 />

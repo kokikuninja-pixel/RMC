@@ -18,23 +18,23 @@ import { HeroSection } from '@/components/hero-section';
 
 
 export const metadata: Metadata = {
-  title: 'Nethen Rental | Sewa Motor Murah & Terpercaya di Semarang',
-  description: 'Sewa motor di Semarang? Nethen Rental solusinya. Armada Vario, Aerox, Scoopy. Harga murah, syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Stasiun Tawang & Poncol.',
+  title: 'RMC | Sewa Motor Murah & Terpercaya di Cengkareng',
+  description: 'Sewa motor di Cengkareng? RMC solusinya. Armada Vario, Aerox, Scoopy. Harga murah, syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Bandara Soekarno-Hatta.',
   keywords: [
-    'sewa motor semarang',
-    'rental motor semarang',
-    'sewa motor terdekat semarang',
-    'rental motor terdekat semarang',
-    'sewa motor harian semarang',
-    'rental motor murah semarang',
-    'sewa motor matic semarang',
-    'sewa motor dekat stasiun tawang',
-    'rental motor simpang lima',
+    'sewa motor cengkareng',
+    'rental motor cengkareng',
+    'sewa motor terdekat cengkareng',
+    'rental motor terdekat cengkareng',
+    'sewa motor harian cengkareng',
+    'rental motor murah cengkareng',
+    'sewa motor matic cengkareng',
+    'sewa motor dekat bandara soekarno hatta',
+    'rental motor daan mogot',
     'sewa motor syarat mudah',
-    'sewa motor vario semarang',
-    'sewa motor scoopy semarang',
-    'sewa motor aerox semarang',
-    'nethen rental',
+    'sewa motor vario cengkareng',
+    'sewa motor scoopy cengkareng',
+    'sewa motor aerox cengkareng',
+    'rmc',
   ],
   alternates: {
     canonical: '/',
@@ -94,7 +94,7 @@ export default async function Home() {
       <section id="armada" className="py-16 md:py-24 bg-background">
         <div className="container px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-headline text-4xl md:text-5xl font-bold">Armada Favorit di Semarang</h2>
+            <h2 className="font-headline text-4xl md:text-5xl font-bold">Armada Favorit di Cengkareng</h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Pilihan paling populer yang ringan, irit, dan lincah untuk mobilitas harian di perkotaan.
             </p>
@@ -122,7 +122,7 @@ export default async function Home() {
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-headline text-4xl md:text-5xl font-bold">Cepat, Terpercaya, & Transparan</h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              Nethen adalah penyedia layanan rental motor yang berdedikasi untuk mendukung mobilitas Anda di Semarang. Kami memastikan perjalanan Anda menjadi lebih mudah dengan armada yang selalu dalam kondisi prima.
+              RMC adalah penyedia layanan rental motor yang berdedikasi untuk mendukung mobilitas Anda di Cengkareng. Kami memastikan perjalanan Anda menjadi lebih mudah dengan armada yang selalu dalam kondisi prima.
             </p>
           </div>
 
@@ -207,9 +207,9 @@ export default async function Home() {
       <section id="galeri-home" className="py-16 md:py-24 bg-background">
         <div className="container px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-headline text-4xl md:text-5xl font-bold">Momen Seru Bersama Nethen</h2>
+            <h2 className="font-headline text-4xl md:text-5xl font-bold">Momen Seru Bersama RMC</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Intip keseruan para pelanggan setia kami saat menjelajahi Semarang dan momen di balik layar tim kami.
+              Intip keseruan para pelanggan setia kami saat menjelajahi Cengkareng dan momen di balik layar tim kami.
             </p>
           </div>
           
@@ -269,18 +269,18 @@ export default async function Home() {
       {/* Map Section */}
       <section id="lokasi" className="relative h-[400px] md:h-[500px] w-full">
          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.0886470390177!2d110.4140079759339!3d-6.98290296838383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708b4900a7d97d%3A0x85435471a535e6a!2sNethen%20Rental%20-%20Rental%20Motor%20Semarang!5e0!3m2!1sen!2sid!4v1721300055272!5m2!1sen!2sid"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63469.7569101292!2d106.6974797447998!3d-6.147413669649983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7f0e38b056b%3A0x83f721b71a5367a7!2sCengkareng%2C%20West%20Jakarta%20City%2C%20Jakarta!5e0!3m2!1sen!2sid!4v1721300055272!5m2!1sen!2sid"
             width="100%"
             height="100%"
             style={{ border: 0 }}
             allowFullScreen={true}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="Lokasi Nethen Rental - Rental Motor Semarang"
+            title="Lokasi RMC - Rental Motor Cengkareng"
           ></iframe>
           <div className="absolute inset-0 bg-transparent pointer-events-none" />
           <a 
-            href="https://share.google/AuazYl9CxzarEpFc0"
+            href="https://www.google.com/maps/search/?api=1&query=Cengkareng"
             target="_blank"
             rel="noopener noreferrer"
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background/80 p-8 rounded-lg text-center pointer-events-auto shadow-2xl backdrop-blur-sm border hover:bg-background/95 transition-all cursor-pointer"
@@ -297,7 +297,7 @@ export default async function Home() {
           <Card className="bg-transparent border-0 shadow-none">
             <CardHeader className="text-center">
               <CardTitle className="font-headline text-5xl md:text-6xl font-extrabold text-primary tracking-wider">
-                FORM NETHEN
+                FORM RMC
               </CardTitle>
               <CardDescription className="text-secondary-foreground/80 pt-2 max-w-lg mx-auto">
                 Isi formulir di bawah untuk mengirim pesanan Anda via WhatsApp.

@@ -10,7 +10,7 @@ import { FloatingActionButton } from '@/components/floating-action-button';
 import { cn } from '@/lib/utils';
 import Script from 'next/script';
 
-const siteUrl = 'https://rentalmotorsemarangnethen.com';
+const siteUrl = 'https://rentamotorcengkareng.com';
 
 const fontHeadline = Montserrat({
   subsets: ['latin'],
@@ -27,40 +27,41 @@ const fontBody = Roboto({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Nethen Rental | Sewa Motor Murah & Terpercaya di Semarang',
-    template: `%s | Nethen Rental`,
+    default: 'RMC | Sewa Motor Murah & Terpercaya di Cengkareng',
+    template: `%s | RMC`,
   },
-  description: 'Sewa motor di Semarang? Nethen Rental solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Stasiun Tawang & Poncol.',
+  description: 'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Bandara Soekarno-Hatta.',
   keywords: [
-    'sewa motor semarang',
-    'rental motor semarang',
-    'sewa motor terdekat semarang',
-    'rental motor terdekat semarang',
-    'sewa motor harian semarang',
-    'rental motor murah semarang',
-    'sewa motor matic semarang',
-    'sewa motor dekat stasiun tawang',
-    'rental motor simpang lima',
+    'sewa motor cengkareng',
+    'rental motor cengkareng',
+    'sewa motor terdekat cengkareng',
+    'rental motor terdekat cengkareng',
+    'sewa motor harian cengkareng',
+    'rental motor murah cengkareng',
+    'sewa motor matic cengkareng',
+    'sewa motor dekat bandara soekarno hatta',
+    'rental motor daan mogot',
     'sewa motor syarat mudah',
-    'sewa motor vario semarang',
-    'sewa motor scoopy semarang',
-    'sewa motor aerox semarang',
-    'nethen rental',
+    'sewa motor vario cengkareng',
+    'sewa motor scoopy cengkareng',
+    'sewa motor aerox cengkareng',
+    'rmc',
+    'rental motor cengkareng',
   ],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Nethen Rental | Sewa Motor Murah & Terpercaya di Semarang',
-    description: 'Sewa motor di Semarang? Nethen Rental solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Pesan sekarang!',
+    title: 'RMC | Sewa Motor Murah & Terpercaya di Cengkareng',
+    description: 'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Pesan sekarang!',
     url: siteUrl,
-    siteName: 'Nethen Rental',
+    siteName: 'RMC',
     images: [
       {
         url: '/images/logo-nethen-new1.png',
         width: 512,
         height: 512,
-        alt: 'Logo Nethen Rental Motor Semarang',
+        alt: 'Logo RMC Motor Cengkareng',
       },
     ],
     locale: 'id_ID',
@@ -68,8 +69,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nethen Rental | Sewa Motor Murah & Terpercaya di Semarang',
-    description: 'Sewa motor di Semarang? Nethen Rental solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Pesan sekarang!',
+    title: 'RMC | Sewa Motor Murah & Terpercaya di Cengkareng',
+    description: 'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Pesan sekarang!',
     images: ['/images/logo-nethen-new1.png'],
   },
   robots: {
@@ -88,7 +89,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  name: 'Nethen Rental - Rental Motor Semarang',
+  name: 'RMC - Rental Motor Cengkareng',
   image: `${siteUrl}/images/logo-nethen-new1.png`,
   '@id': siteUrl,
   url: siteUrl,
@@ -96,16 +97,16 @@ const jsonLd = {
   priceRange: 'Rp 60.000 - Rp 180.000',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Jl. Imam Bonjol No.108',
-    addressLocality: 'Semarang Utara',
-    addressRegion: 'Kota Semarang',
-    postalCode: '50132',
+    streetAddress: 'Jl. Daan Mogot',
+    addressLocality: 'Cengkareng',
+    addressRegion: 'Jakarta Barat',
+    postalCode: '11730',
     addressCountry: 'ID',
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: -6.982903,
-    longitude: 110.4165829,
+    latitude: -6.1475,
+    longitude: 106.7433,
   },
   openingHoursSpecification: [
     {
@@ -149,7 +150,7 @@ export default function RootLayout({
         fontHeadline.variable,
         fontBody.variable
         )}>
-        <GoogleTagManager gtmId="GTM-KTD5D54J" />
+        <GoogleTagManager gtmId="s" />
         <Header />
         <main className="flex-1 pt-20 md:pt-24">{children}</main>
         <Footer />
