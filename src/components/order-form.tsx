@@ -116,7 +116,7 @@ export function OrderForm() {
     }
   }
 
-  const inputStyles = "bg-white text-black placeholder:text-slate-500";
+  const inputStyles = "bg-input text-foreground placeholder:text-muted-foreground";
   const labelStyles = "md:text-right text-secondary-foreground/80";
   const itemGridStyles = "grid grid-cols-1 md:grid-cols-4 items-center gap-x-4 space-y-2 md:space-y-0";
   const messageStyles = "md:col-start-2 md:col-span-3";
@@ -222,7 +222,7 @@ export function OrderForm() {
               <FormLabel className={labelStyles}>Unit Motor</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl className="md:col-span-3">
-                  <SelectTrigger className={cn(inputStyles, !field.value && "text-slate-500")}>
+                  <SelectTrigger className={cn(inputStyles, !field.value && "text-muted-foreground")}>
                     <SelectValue placeholder="Pilih motor..." />
                   </SelectTrigger>
                 </FormControl>
@@ -251,7 +251,7 @@ export function OrderForm() {
                       variant={'outline'}
                       className={cn(
                         'w-full justify-start text-left font-normal',
-                        !field.value && 'text-slate-500',
+                        !field.value && 'text-muted-foreground',
                         inputStyles
                       )}
                     >
@@ -286,7 +286,7 @@ export function OrderForm() {
               <FormLabel className={labelStyles}>Jam Mulai Sewa</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl className="md:col-span-3">
-                  <SelectTrigger className={cn(inputStyles, !field.value && "text-slate-500")}>
+                  <SelectTrigger className={cn(inputStyles, !field.value && "text-muted-foreground")}>
                     <SelectValue placeholder="Pilih jam mulai" />
                   </SelectTrigger>
                 </FormControl>
@@ -315,7 +315,7 @@ export function OrderForm() {
                       variant={'outline'}
                       className={cn(
                         'w-full justify-start text-left font-normal',
-                        !field.value && 'text-slate-500',
+                        !field.value && 'text-muted-foreground',
                         inputStyles
                       )}
                     >
@@ -350,7 +350,7 @@ export function OrderForm() {
               <FormLabel className={labelStyles}>Jam Selesai Sewa</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl className="md:col-span-3">
-                  <SelectTrigger className={cn(inputStyles, !field.value && "text-slate-500")}>
+                  <SelectTrigger className={cn(inputStyles, !field.value && "text-muted-foreground")}>
                     <SelectValue placeholder="Pilih jam selesai" />
                   </SelectTrigger>
                 </FormControl>

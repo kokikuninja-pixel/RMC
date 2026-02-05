@@ -22,7 +22,7 @@ Mohon info ketersediaan unit dan persyaratannya ya min. Terima kasih!`;
   return (
     <Button
       asChild
-      className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full bg-green-500 p-0 text-white shadow-lg transition-all hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-offset-2 animate-bounce hover:animate-none md:w-auto md:px-6"
+      className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full p-0 text-primary-foreground shadow-lg transition-all animate-bounce hover:animate-none md:w-auto md:px-6"
       aria-label="Chat via WhatsApp"
     >
       <Link href={whatsappUrl} target="_blank" rel="noopener noreferrer">

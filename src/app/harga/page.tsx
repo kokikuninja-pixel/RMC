@@ -93,7 +93,7 @@ export default function HargaPage() {
                    </div>
                    <div>
                      <h4 className="font-semibold">Promo Durasi</h4>
-                     <p className="text-muted-foreground">Biaya tambahan weekend <span className="text-green-500 font-bold">GRATIS</span> untuk pemakaian sewa lebih dari 3 hari.</p>
+                     <p className="text-muted-foreground">Biaya tambahan weekend <span className="text-yellow-600 font-bold">GRATIS</span> untuk pemakaian sewa lebih dari 3 hari.</p>
                    </div>
                 </CardContent>
             </Card>

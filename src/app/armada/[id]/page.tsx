@@ -128,7 +128,7 @@ export default function MotorDetailPage({ params }: MotorDetailPageProps) {
                     src={motor.detailImage.imageUrl}
                     alt={motor.name}
                     fill
-                    className="object-contain drop-shadow-[0_25px_25px_rgba(0,0,0,0.2)]"
+                    className="object-contain drop-shadow-[0_25px_25px_rgba(255,255,255,0.05)]"
                     priority
                     data-ai-hint={motor.detailImage.imageHint}
                 />
@@ -141,12 +141,8 @@ export default function MotorDetailPage({ params }: MotorDetailPageProps) {
              {motor.specialLabel && (
               <div className="flex justify-center mt-6">
                 <Badge
-                    variant="outline"
-                    className={cn("w-fit font-semibold text-base", {
-                        "bg-blue-500/20 text-blue-500 border-blue-500/30": motor.specialLabel === "Bagasi Luas",
-                        "bg-green-500/20 text-green-500 border-green-500/30": motor.specialLabel === "Paling Irit",
-                        "bg-purple-500/20 text-purple-500 border-purple-500/30": motor.specialLabel === "Eco Friendly",
-                    })}
+                    variant="secondary"
+                    className="w-fit font-semibold text-base"
                 >
                     {motor.specialLabel === "Bagasi Luas" && "👜 Bagasi Luas"}
                     {motor.specialLabel === "Paling Irit" && "⛽ Paling Irit"}
