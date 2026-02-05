@@ -4,7 +4,7 @@ import Image from 'next/image';
 export function Logo() {
   return (
     <Image
-      src="/images/logo-rmc-new.png"
+      src="/images/rmc.png"
       alt="RMC Logo"
       width={256}
       height={256}
