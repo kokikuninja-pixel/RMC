@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     siteName: 'RMC',
     images: [
       {
-        url: '/images/logo-nethen-new1.png',
+        url: '/images/logo-rmc-new.png',
         width: 512,
         height: 512,
         alt: 'Logo RMC Motor Cengkareng',
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'RMC | Sewa Motor Murah & Terpercaya di Cengkareng',
     description: 'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Pesan sekarang!',
-    images: ['/images/logo-nethen-new1.png'],
+    images: ['/images/logo-rmc-new.png'],
   },
   robots: {
     index: true,
@@ -90,7 +90,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'RMC - Rental Motor Cengkareng',
-  image: `${siteUrl}/images/logo-nethen-new1.png`,
+  image: `${siteUrl}/images/logo-rmc-new.png`,
   '@id': siteUrl,
   url: siteUrl,
   telephone: '+6287738908578',
@@ -138,7 +138,7 @@ export default function RootLayout({
   return (
     <html lang="id" data-scroll-behavior="smooth">
       <head>
-        <link rel="icon" href="/images/logo-nethen-new1.png" type="image/png" />
+        <link rel="icon" href="/images/logo-rmc-new.png" type="image/png" />
         <Script
           id="json-ld-structured-data"
           type="application/ld+json"
