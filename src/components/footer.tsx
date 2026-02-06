@@ -60,7 +60,7 @@ export function Footer() {
           <div>
             <h4 className="font-semibold text-sm text-secondary-foreground/80 mb-2">Layanan Sewa Motor RMC</h4>
             <p>
-             RMC (Rental Motor Cengkareng) adalah penyedia jasa transportasi roda dua terbaik dengan layanan cepat. Kami berkomitmen memberikan pengalaman berkendara yang aman, nyaman, dan bebas hambatan bagi setiap pelanggan.
+             RMC (Rental Motor Cengkareng) adalah penyedia jasa transportasi roda dua terbaik dengan layanan cepat, berlokasi strategis dekat Bandara Soekarno-Hatta. Kami juga menyediakan layanan hotel transit untuk kenyamanan Anda. Kami berkomitmen memberikan pengalaman berkendara yang aman dan bebas hambatan.
             </p>
           </div>
           <div>

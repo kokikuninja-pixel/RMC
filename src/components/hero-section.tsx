@@ -23,7 +23,7 @@ export function HeroSection() {
             Sewa Motor Cepat & Aman di Cengkareng
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-lg mx-auto md:mx-0">
-            Nikmati perjalananmu di Cengkareng dengan motor berkualitas dan layanan terpercaya.
+            Nikmati perjalananmu di Cengkareng dengan motor berkualitas dan layanan terpercaya. Lokasi strategis dekat Bandara Soekarno-Hatta.
           </p>
           <div className="flex justify-center md:justify-start">
             <Button asChild size="lg" className="shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300 transform hover:scale-105">

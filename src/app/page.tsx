@@ -122,7 +122,7 @@ export default async function Home() {
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-headline text-4xl md:text-5xl font-bold">Cepat, Terpercaya, & Transparan</h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              RMC adalah penyedia layanan rental motor yang berdedikasi untuk mendukung mobilitas Anda di Cengkareng. Kami memastikan perjalanan Anda menjadi lebih mudah dengan armada yang selalu dalam kondisi prima.
+              Berlokasi strategis dekat Bandara Internasional Soekarno-Hatta, RMC adalah solusi mobilitas Anda di Cengkareng. Selain rental motor dengan armada prima, kami juga menyediakan layanan hotel transit untuk kemudahan perjalanan Anda.
             </p>
           </div>
 

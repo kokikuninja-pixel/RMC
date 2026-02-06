@@ -27,10 +27,10 @@ const fontBody = Roboto({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'RMC | Sewa Motor Murah & Terpercaya di Cengkareng',
+    default: 'RMC | Sewa Motor & Hotel Transit Dekat Bandara Cengkareng',
     template: `%s | RMC`,
   },
-  description: 'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Bandara Soekarno-Hatta.',
+  description: 'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Bandara Soekarno-Hatta. Kami juga menyediakan layanan hotel transit.',
   keywords: [
     'sewa motor cengkareng',
     'rental motor cengkareng',
@@ -40,6 +40,9 @@ export const metadata: Metadata = {
     'rental motor murah cengkareng',
     'sewa motor matic cengkareng',
     'sewa motor dekat bandara soekarno hatta',
+    'rental motor dekat bandara soekarno hatta',
+    'hotel transit cengkareng',
+    'hotel transit dekat bandara soekarno hatta',
     'rental motor daan mogot',
     'sewa motor syarat mudah',
     'sewa motor vario cengkareng',
@@ -52,8 +55,8 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'RMC | Sewa Motor Murah & Terpercaya di Cengkareng',
-    description: 'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Pesan sekarang!',
+    title: 'RMC | Sewa Motor & Hotel Transit Dekat Bandara Cengkareng',
+    description: 'Sewa motor & cari hotel transit di Cengkareng? RMC solusinya. Armada terbaru, harga murah, dekat Bandara Soekarno-Hatta. Pesan sekarang!',
     url: siteUrl,
     siteName: 'RMC',
     images: [
@@ -69,8 +72,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RMC | Sewa Motor Murah & Terpercaya di Cengkareng',
-    description: 'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Pesan sekarang!',
+    title: 'RMC | Sewa Motor & Hotel Transit Dekat Bandara Cengkareng',
+    description: 'Sewa motor & cari hotel transit di Cengkareng? RMC solusinya. Armada terbaru, harga murah, dekat Bandara Soekarno-Hatta. Pesan sekarang!',
     images: ['/images/rmc.png'],
   },
   robots: {
