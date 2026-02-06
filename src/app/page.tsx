@@ -269,7 +269,7 @@ export default async function Home() {
       {/* Map Section */}
       <section id="lokasi" className="relative h-[400px] md:h-[500px] w-full">
          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63469.7569101292!2d106.6974797447998!3d-6.147413669649983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7f0e38b056b%3A0x83f721b71a5367a7!2sCengkareng%2C%20West%20Jakarta%20City%2C%20Jakarta!5e0!3m2!1sen!2sid!4v1721300055272!5m2!1sen!2sid"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.9696958440333!2d106.6579603759368!3d-6.134591460233748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6a02061244307b%3A0x63578330113c4a21!2sRental%20Motor%20Cengkareng%20(RMC)!5e0!3m2!1sen!2sid!4v1722334547946!5m2!1sen!2sid"
             width="100%"
             height="100%"
             style={{ border: 0 }}
@@ -280,14 +280,14 @@ export default async function Home() {
           ></iframe>
           <div className="absolute inset-0 bg-transparent pointer-events-none" />
           <a 
-            href="https://www.google.com/maps/search/?api=1&query=Cengkareng"
+            href="https://maps.app.goo.gl/anfaDZdjn5nwQwRL9"
             target="_blank"
             rel="noopener noreferrer"
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background/80 p-8 rounded-lg text-center pointer-events-auto shadow-2xl backdrop-blur-sm border hover:bg-background/95 transition-all cursor-pointer"
           >
               <MapPin className="mx-auto h-10 w-10 text-secondary mb-4" />
               <h3 className="font-headline text-2xl font-bold">Buka di Google Maps</h3>
-              <p className="text-muted-foreground mt-2">Dapatkan petunjuk arah</p>
+              <p className="text-muted-foreground mt-2">Dapatkan petunjuk arah ke lokasi kami</p>
           </a>
       </section>
 

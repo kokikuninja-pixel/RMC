@@ -93,20 +93,20 @@ const jsonLd = {
   image: `${siteUrl}/images/rmc.png`,
   '@id': siteUrl,
   url: siteUrl,
-  telephone: '+6287738908578',
+  telephone: '+6285280745696',
   priceRange: 'Rp 60.000 - Rp 180.000',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Jl. Daan Mogot',
-    addressLocality: 'Cengkareng',
-    addressRegion: 'Jakarta Barat',
-    postalCode: '11730',
+    streetAddress: 'Perumahan Taman Mahkota Blok B3, Rawa Bokor',
+    addressLocality: 'Tangerang',
+    addressRegion: 'Banten',
+    postalCode: '15125',
     addressCountry: 'ID',
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: -6.1475,
-    longitude: 106.7433,
+    latitude: -6.1345914,
+    longitude: 106.6579603,
   },
   openingHoursSpecification: [
     {

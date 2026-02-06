@@ -22,7 +22,7 @@ export default function SnKPage() {
 
   const bookingSteps = [
     { text: 'Siapkan Dokumen: Foto KTP, SIM C aktif, ID Pegawai/KTM, serta tiket kereta/pesawat (jika ada).' },
-    { text: 'Kirim Data: Hubungi kami via WhatsApp di 0877-3890-8578.' },
+    { text: 'Kirim Data: Hubungi kami via WhatsApp di 0852-8074-5696.' },
     { text: 'Jaminan Identitas: Salah satu identitas asli akan kami simpan sebagai jaminan selama masa sewa berlangsung.' },
   ];
 
@@ -147,7 +147,7 @@ export default function SnKPage() {
                 Jangan ragu untuk menghubungi kami jika ada ketentuan yang kurang jelas. Tim kami siap membantu Anda.
                 </p>
                 <Button asChild>
-                    <a href="https://wa.me/6287738908578" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/6285280745696" target="_blank" rel="noopener noreferrer">
                         <Phone className="mr-2 h-4 w-4" /> Hubungi via WhatsApp
                     </a>
                 </Button>

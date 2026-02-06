@@ -17,12 +17,12 @@ Domisili Sekarang: [isi lokasi domisili sekarang]
 
 Mohon info ketersediaan unit dan persyaratannya ya min. Terima kasih!`;
 
-  const whatsappUrl = `https://wa.me/6287738908578?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = `https://wa.me/6285280745696?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <Button
       asChild
-      className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full p-0 text-primary-foreground shadow-lg transition-all animate-bounce hover:animate-none md:w-auto md:px-6"
+      className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full bg-primary p-0 text-primary-foreground shadow-lg transition-all animate-bounce hover:animate-none md:w-auto md:px-6"
       aria-label="Chat via WhatsApp"
     >
       <Link href={whatsappUrl} target="_blank" rel="noopener noreferrer">
