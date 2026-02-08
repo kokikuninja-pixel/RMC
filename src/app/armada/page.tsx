@@ -36,7 +36,7 @@ export default function ArmadaPage() {
             </div>
              <div className="text-center mt-20">
                 <Button asChild size="lg" className="shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-shadow">
-                    <Link href="/#pesan">Sewa Pilihan Anda Sekarang</Link>
+                    <Link href="/booking">Sewa Pilihan Anda Sekarang</Link>
                 </Button>
             </div>
         </div>

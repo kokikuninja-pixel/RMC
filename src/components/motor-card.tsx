@@ -84,7 +84,7 @@ export function MotorCard({ motor }: MotorCardProps) {
                     </Link>
                 </Button>
                 <Button asChild>
-                    <Link href={`/?motor=${encodeURIComponent(motor.name)}#pesan`}>
+                    <Link href={`/booking?motor=${encodeURIComponent(motor.name)}`}>
                         Sewa
                     </Link>
                 </Button>

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { MotorCard } from '@/components/motor-card';
 import { OrderForm } from '@/components/order-form';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, MapPin, Award, ArrowRight, Clock, ShieldCheck, Umbrella, Smartphone, MessageSquareDashed, Wrench, Instagram } from 'lucide-react';
+import { Users, MapPin, Award, ArrowRight, Clock, ShieldCheck, Umbrella, Smartphone, MessageSquareDashed, Wrench, Instagram, Send } from 'lucide-react';
 import Link from 'next/link';
 import { GalleryCarousel } from '@/components/gallery-carousel';
 import { Tiktok } from '@/components/icons/tiktok';
@@ -291,28 +291,21 @@ export default async function Home() {
           </a>
       </section>
 
-      {/* Order Section */}
-      <section id="pesan" className="py-16 md:py-24 bg-secondary text-secondary-foreground">
-        <div className="container px-4 max-w-4xl mx-auto">
-          <Card className="bg-transparent border-0 shadow-none">
-            <CardHeader className="text-center">
-              <CardTitle className="font-headline text-5xl md:text-6xl font-extrabold text-primary tracking-wider">
-                FORM RMC
-              </CardTitle>
-               <p className="text-secondary-foreground/80 pt-2 max-w-lg mx-auto !mt-4 border border-primary/20 bg-primary/10 p-3 rounded-lg">
-                <strong>Perhatian:</strong> Pengisian form ini adalah <strong>permintaan sewa</strong>, bukan konfirmasi booking. Ketersediaan unit dan harga final akan dikonfirmasi oleh admin kami via WhatsApp.
-              </p>
-              <CardDescription className="text-secondary-foreground/80 pt-2 max-w-lg mx-auto">
-                Isi formulir di bawah untuk mengirim permintaan Anda.
-                Admin kami akan segera merespon.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="p-0 md:p-8">
-              <Suspense fallback={<div className="w-full h-[888px] bg-card/10 animate-pulse rounded-lg" />}>
-                <OrderForm />
-              </Suspense>
-            </CardContent>
-          </Card>
+      {/* Order Section CTA */}
+      <section id="pesan-sekarang" className="py-16 md:py-24 bg-secondary text-secondary-foreground">
+        <div className="container px-4 text-center">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">Siap Memulai Perjalanan Anda?</h2>
+          <p className="mt-4 text-lg text-secondary-foreground/80 max-w-2xl mx-auto">
+            Proses pengajuan sewa kami cepat dan mudah. Klik tombol di bawah untuk mengisi formulir permintaan dan tim kami akan segera menghubungi Anda.
+          </p>
+          <div className="mt-8">
+            <Button asChild size="lg" className="shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300 transform hover:scale-105">
+              <Link href="/booking">
+                Buat Permintaan Sewa
+                <Send className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </>

@@ -27,7 +27,7 @@ export function HeroSection() {
           </p>
           <div className="flex justify-center md:justify-start">
             <Button asChild size="lg" className="shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300 transform hover:scale-105">
-              <Link href="#pesan">
+              <Link href="/booking">
                 Pesan Sekarang
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>

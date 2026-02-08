@@ -117,7 +117,7 @@ export default function MotorDetailPage({ params }: MotorDetailPageProps) {
                         </p>
                     </div>
                     <Button asChild size="lg" className="w-full shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-shadow">
-                        <Link href={`/?motor=${encodeURIComponent(motor.name)}#pesan`}>Sewa Sekarang</Link>
+                        <Link href={`/booking?motor=${encodeURIComponent(motor.name)}`}>Sewa Sekarang</Link>
                     </Button>
                 </div>
             </div>

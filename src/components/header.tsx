@@ -44,6 +44,7 @@ export function Header() {
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setIsMenuOpen(false);
     if (href.startsWith('/#')) {
       e.preventDefault();
       const targetId = href.substring(2);
@@ -52,7 +53,6 @@ export function Header() {
         targetElement.scrollIntoView({ behavior: 'smooth' });
       }
     }
-    setIsMenuOpen(false);
   };
 
   return (
@@ -82,7 +82,7 @@ export function Header() {
 
         <div className="flex flex-1 items-center justify-end gap-2">
           <Button asChild>
-            <Link href="/#pesan" onClick={(e) => handleLinkClick(e, '/#pesan')}>Sewa Sekarang</Link>
+            <Link href="/booking">Sewa Sekarang</Link>
           </Button>
           <Button asChild variant="ghost" size="icon" className="hidden text-primary md:inline-flex hover:bg-primary/20">
             <Link href="https://www.instagram.com/nethen.rental/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

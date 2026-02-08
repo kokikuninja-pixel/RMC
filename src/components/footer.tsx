@@ -68,7 +68,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {seoAreas.map((area, index) => (
                 <React.Fragment key={area}>
-                  <Link href="/#pesan" className="hover:text-primary transition-colors">{area}</Link>
+                  <Link href="/booking" className="hover:text-primary transition-colors">{area}</Link>
                   {index < seoAreas.length - 1 && <span>|</span>}
                 </React.Fragment>
               ))}
@@ -79,7 +79,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {seoArmada.map((armada, index) => (
                 <React.Fragment key={armada}>
-                  <Link href="/#pesan" className="hover:text-primary transition-colors">{armada}</Link>
+                  <Link href="/booking" className="hover:text-primary transition-colors">{armada}</Link>
                   {index < seoArmada.length - 1 && <span>|</span>}
                 </React.Fragment>
               ))}
