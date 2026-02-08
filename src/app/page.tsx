@@ -299,9 +299,12 @@ export default async function Home() {
               <CardTitle className="font-headline text-5xl md:text-6xl font-extrabold text-primary tracking-wider">
                 FORM RMC
               </CardTitle>
+               <p className="text-secondary-foreground/80 pt-2 max-w-lg mx-auto !mt-4 border border-primary/20 bg-primary/10 p-3 rounded-lg">
+                <strong>Perhatian:</strong> Pengisian form ini adalah <strong>permintaan sewa</strong>, bukan konfirmasi booking. Ketersediaan unit dan harga final akan dikonfirmasi oleh admin kami via WhatsApp.
+              </p>
               <CardDescription className="text-secondary-foreground/80 pt-2 max-w-lg mx-auto">
-                Isi formulir di bawah untuk mengirim pesanan Anda via WhatsApp.
-                Admin kami akan segera merespon pesanan Anda.
+                Isi formulir di bawah untuk mengirim permintaan Anda.
+                Admin kami akan segera merespon.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0 md:p-8">
