@@ -10,7 +10,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
 
 import { rentalFormSchema, type RentalFormValues } from '@/lib/validation';
-import { summarizeOrderForWhatsApp } from '@/ai/flows/summarize-order-whatsapp';
 import { motorInventory } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -32,6 +31,9 @@ export function OrderForm() {
     defaultValues: {
       name: '',
       email: '',
+      phone: '',
+      ktp: '',
+      sim: '',
       ktpOrigin: '',
       currentDomicile: '',
       workLocation: '',
@@ -72,44 +74,36 @@ export function OrderForm() {
 
   async function onSubmit(data: RentalFormValues) {
     if (data.honeypot) {
+      console.log('Bot submission detected and blocked.');
       return;
     }
     setIsLoading(true);
     try {
-      const summaryInput = {
-        name: data.name,
-        email: data.email,
-        ktpOrigin: data.ktpOrigin,
-        currentDomicile: data.currentDomicile,
-        workLocation: data.workLocation,
-        workDuration: data.workDuration,
-        desiredMotor: data.desiredMotor,
-        rentalStartDate: format(data.rentalStartDate, 'dd MMMM yyyy', { locale: id }),
-        rentalStartTime: data.rentalStartTime,
-        rentalEndDate: format(data.rentalEndDate, 'dd MMMM yyyy', { locale: id }),
-        rentalEndTime: data.rentalEndTime,
-        unitCount: data.unitCount,
-        personCount: data.personCount,
-        usagePurpose: data.usagePurpose,
-        destination: data.destination,
-        domain: window.location.host,
-      };
+      const response = await fetch('/api/booking', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
 
-      const result = await summarizeOrderForWhatsApp(summaryInput);
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Gagal mengirim permintaan booking.');
+      }
       
-      const fullMessage = result.summary;
-
-      const phoneNumber = '6285280745696';
-      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(fullMessage)}`;
-      
-      window.open(whatsappUrl, '_blank');
+      toast({
+        title: "Permintaan Terkirim!",
+        description: "Admin kami akan segera memeriksa dan menghubungi Anda untuk konfirmasi.",
+      });
       form.reset();
+
     } catch (error) {
-      console.error('Error summarizing order:', error);
+      console.error('Error submitting booking request:', error);
       toast({
         variant: 'destructive',
-        title: 'Gagal memproses pesanan',
-        description: 'Terjadi kesalahan. Silakan coba lagi.',
+        title: 'Gagal Mengirim Permintaan',
+        description: error instanceof Error ? error.message : 'Terjadi kesalahan pada server. Silakan coba lagi.',
       });
     } finally {
       setIsLoading(false);
@@ -124,6 +118,9 @@ export function OrderForm() {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        {/* Branch Code Hidden Input */}
+        <input type="hidden" {...form.register("branchCode" as any)} value="cengkareng" />
+
         <FormField
           control={form.control}
           name="name"
@@ -145,6 +142,45 @@ export function OrderForm() {
               <FormLabel className={labelStyles}>Email</FormLabel>
               <FormControl className="md:col-span-3">
                 <Input type="email" placeholder="email@anda.com" {...field} className={inputStyles} />
+              </FormControl>
+              <FormMessage className={messageStyles} />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="phone"
+          render={({ field }) => (
+            <FormItem className={itemGridStyles}>
+              <FormLabel className={labelStyles}>No. Telepon (WA)</FormLabel>
+              <FormControl className="md:col-span-3">
+                <Input type="tel" placeholder="081234567890" {...field} className={inputStyles} />
+              </FormControl>
+              <FormMessage className={messageStyles} />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="ktp"
+          render={({ field }) => (
+            <FormItem className={itemGridStyles}>
+              <FormLabel className={labelStyles}>No. KTP</FormLabel>
+              <FormControl className="md:col-span-3">
+                <Input placeholder="16 digit nomor KTP" {...field} className={inputStyles} />
+              </FormControl>
+              <FormMessage className={messageStyles} />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="sim"
+          render={({ field }) => (
+            <FormItem className={itemGridStyles}>
+              <FormLabel className={labelStyles}>No. SIM C</FormLabel>
+              <FormControl className="md:col-span-3">
+                <Input placeholder="Nomor SIM C aktif" {...field} className={inputStyles} />
               </FormControl>
               <FormMessage className={messageStyles} />
             </FormItem>
@@ -447,13 +483,13 @@ export function OrderForm() {
                 </>
             ) : (
                 <>
-                Pesan Sekaran!
+                Kirim Permintaan Booking
                 <Send className="ml-2 h-4 w-4" />
                 </>
             )}
             </Button>
             <p className="text-xs text-secondary-foreground/70 text-center">
-                Pesan di atas jam 21.00 akan dibalas besok pagi pukul 05:30.
+                Dengan menekan tombol, permintaan Anda akan dikirim ke admin kami.
                 <br />
                  Data Anda aman bersama kami.
             </p>

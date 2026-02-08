@@ -3,6 +3,9 @@ import { z } from "zod";
 export const rentalFormSchema = z.object({
   name: z.string().min(2, { message: "Nama harus diisi, minimal 2 karakter." }),
   email: z.string({ required_error: "Email harus diisi." }).email({ message: "Format email tidak valid." }),
+  phone: z.string().min(10, { message: "Nomor telepon tidak valid." }).regex(/^(\+62|0)8[1-9][0-9]{7,10}$/, { message: "Format nomor telepon tidak valid." }),
+  ktp: z.string().min(16, { message: "Nomor KTP harus 16 digit." }).max(16, { message: "Nomor KTP harus 16 digit." }),
+  sim: z.string().min(5, { message: "Nomor SIM C harus diisi." }),
   ktpOrigin: z.string().min(3, { message: "Asal KTP harus diisi." }),
   currentDomicile: z.string().min(3, { message: "Domisili sekarang harus diisi." }),
   workLocation: z.string().min(3, { message: "Lokasi kerja harus diisi." }),
