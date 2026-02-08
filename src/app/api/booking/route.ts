@@ -17,7 +17,9 @@ export async function POST(request: Request) {
       email,
       currentDomicile,
       workLocation,
-      socialMedia,
+      socialMediaPlatform,
+      socialMediaUsername,
+      sourceOfInformation,
       previousCustomer,
       previousInvoice,
       
@@ -48,7 +50,10 @@ export async function POST(request: Request) {
         sim: sim || null,
         currentDomicile: currentDomicile || null,
         workLocation: workLocation || null,
-        socialMedia: socialMedia || null,
+        socialMedia: {
+          platform: socialMediaPlatform || null,
+          username: socialMediaUsername || null,
+        },
         isReturning: previousCustomer === 'yes',
         previousInvoice: previousInvoice || null,
       },
@@ -66,7 +71,7 @@ export async function POST(request: Request) {
         deliveryAddress: deliveryAddress || null,
       },
       status: 'PENDING',
-      source: 'landing-page',
+      source: sourceOfInformation,
       createdAt: Timestamp.now(),
     };
 

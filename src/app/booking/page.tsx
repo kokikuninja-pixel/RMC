@@ -27,15 +27,11 @@ export default function BookingPage() {
 
         <Card className="bg-card">
             <CardHeader className="text-center">
-              <CardTitle className="font-headline text-5xl md:text-6xl font-extrabold text-primary tracking-wider">
-                FORM RMC
+              <CardTitle className="font-headline text-3xl md:text-4xl font-extrabold text-primary tracking-wider">
+                Formulir Permintaan Sewa
               </CardTitle>
-               <p className="text-secondary-foreground/80 pt-2 max-w-lg mx-auto !mt-4 border border-primary/20 bg-primary/10 p-3 rounded-lg">
-                <strong>Perhatian:</strong> Pengisian form ini adalah <strong>permintaan sewa</strong>, bukan konfirmasi booking. Ketersediaan unit dan harga final akan dikonfirmasi oleh admin kami via WhatsApp.
-              </p>
-              <CardDescription className="text-secondary-foreground/80 pt-2 max-w-lg mx-auto">
-                Isi formulir di bawah untuk mengirim permintaan Anda.
-                Admin kami akan segera merespon.
+              <CardDescription className="text-secondary-foreground/80 pt-2 max-w-2xl mx-auto">
+                Lengkapi 3 langkah mudah di bawah ini untuk mengirimkan permintaan sewa Anda. Tim kami akan segera merespon via WhatsApp.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-4 md:p-8">

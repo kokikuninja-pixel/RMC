@@ -3,13 +3,13 @@ import { z } from "zod";
 export const rentalFormSchema = z.object({
   // Meta
   disclaimerAgreed: z.literal(true, {
-    errorMap: () => ({ message: "Anda harus menyetujui bahwa ini adalah permintaan sewa." }),
+    errorMap: () => ({ message: "Anda harus menyetujui pernyataan ini untuk melanjutkan." }),
   }),
   honeypot: z.string().optional(),
 
   // Step 1: Renter Status
   previousCustomer: z.enum(['yes', 'no'], {
-    required_error: "Pilih status penyewa.",
+    required_error: "Pilih status penyewa untuk melanjutkan.",
   }),
 
   // Customer Data (shared and conditional)
@@ -23,7 +23,11 @@ export const rentalFormSchema = z.object({
   sim: z.string().min(5, { message: "Nomor SIM C harus diisi." }).optional(),
   currentDomicile: z.string().min(3, { message: "Domisili sekarang harus diisi." }).optional(),
   workLocation: z.string().min(3, { message: "Pekerjaan/lokasi kerja harus diisi." }).optional(),
-  socialMedia: z.string().optional(),
+  
+  socialMediaPlatform: z.enum(['instagram', 'tiktok', 'facebook']).optional(),
+  socialMediaUsername: z.string().optional(),
+  sourceOfInformation: z.string({ required_error: "Sumber informasi harus dipilih." }),
+
 
   // Rental Details
   desiredMotor: z.string({ required_error: "Silakan pilih jenis motor." }),
@@ -63,6 +67,14 @@ export const rentalFormSchema = z.object({
     ctx.addIssue({
       message: 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
       path: ['rentalEndDate'],
+    });
+  }
+
+  if (data.socialMediaPlatform && (!data.socialMediaUsername || data.socialMediaUsername.trim() === '')) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Username media sosial harus diisi jika platform dipilih.',
+      path: ['socialMediaUsername'],
     });
   }
 });
