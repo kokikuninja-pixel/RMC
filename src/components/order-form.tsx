@@ -229,15 +229,8 @@ export function OrderForm() {
 
   const Step2Content = () => (
      <fieldset disabled={isLoading} className="space-y-6">
-          <AnimatePresence>
-            {previousCustomer && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-6 overflow-hidden"
-              >
+        {previousCustomer && (
+            <div className="space-y-6 overflow-hidden">
                 <h3 className="font-semibold text-lg border-b pb-2 mb-6">Data Diri</h3>
                 <FormField control={form.control} name="name" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Nama Lengkap</FormLabel><FormControl className="md:col-span-3"><Input placeholder="Sesuai KTP" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
                 <FormField control={form.control} name="phone" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>No. WhatsApp</FormLabel><FormControl className="md:col-span-3"><Input type="tel" placeholder="081234567890" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )}/>
@@ -272,22 +265,19 @@ export function OrderForm() {
                 <FormField control={form.control} name="personCount" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Jumlah Orang</FormLabel><FormControl className="md:col-span-3"><Input type="number" min="1" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
                 <FormField control={form.control} name="pickupMethod" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Metode Pengambilan</FormLabel><FormControl className="md:col-span-3"><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-col space-y-1"><FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="branch" /></FormControl><FormLabel className="font-normal">Ambil di Cabang</FormLabel></FormItem><FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="delivery" /></FormControl><FormLabel className="font-normal">Antar ke Alamat</FormLabel></FormItem></RadioGroup></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
                 
-                <AnimatePresence>
                 {pickupMethod === 'delivery' && (
-                  <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
+                  <div className="overflow-hidden">
                     <FormField control={form.control} name="deliveryAddress" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Alamat Pengantaran</FormLabel><FormControl className="md:col-span-3"><Textarea placeholder="Isi alamat lengkap untuk pengantaran unit" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
-                  </motion.div>
+                  </div>
                 )}
-                </AnimatePresence>
                 
                 <FormField control={form.control} name="usagePurpose" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Kebutuhan</FormLabel><FormControl className="md:col-span-3"><Input placeholder="cth: Wisata, Proyek, Kebutuhan Harian" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
                 <FormField control={form.control} name="destination" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Tujuan (Tempat)</FormLabel><FormControl className="md:col-span-3"><Textarea placeholder="cth: PIK, Puri Indah, kantor di Daan Mogot" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
                 
                 <h3 className="font-semibold text-lg border-b pb-2 mb-6 pt-6">Lainnya</h3>
                 <FormField control={form.control} name="sourceOfInformation" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Tahu RMC dari?</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl className="md:col-span-3"><SelectTrigger className={cn(inputStyles, !field.value && "text-muted-foreground")}><SelectValue placeholder="Pilih sumber informasi..." /></SelectTrigger></FormControl><SelectContent>{sourceOptions.map((source) => (<SelectItem key={source} value={source}>{source}</SelectItem>))}</SelectContent></Select><FormMessage className={messageStyles} /></FormItem>)}/>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            </div>
+        )}
      </fieldset>
   );
 
