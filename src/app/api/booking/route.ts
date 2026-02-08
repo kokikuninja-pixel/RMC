@@ -13,7 +13,6 @@ export async function POST(request: Request) {
       name,
       phone,
       ktp,
-      sim,
       email,
       currentDomicile,
       workLocation,
@@ -47,7 +46,6 @@ export async function POST(request: Request) {
         phone,
         email: email || null,
         ktp: ktp || null,
-        sim: sim || null,
         currentDomicile: currentDomicile || null,
         workLocation: workLocation || null,
         socialMedia: {

@@ -20,7 +20,6 @@ export const rentalFormSchema = z.object({
   // New customer only fields
   email: z.string().email({ message: "Format email tidak valid." }).optional(),
   ktp: z.string().length(16, { message: "Nomor KTP harus 16 digit." }).optional(),
-  sim: z.string().min(5, { message: "Nomor SIM C harus diisi." }).optional(),
   currentDomicile: z.string().min(3, { message: "Domisili sekarang harus diisi." }).optional(),
   workLocation: z.string().min(3, { message: "Pekerjaan/lokasi kerja harus diisi." }).optional(),
   
@@ -50,7 +49,6 @@ export const rentalFormSchema = z.object({
   if (data.previousCustomer === 'no') {
     if (!data.email) ctx.addIssue({ code: 'custom', message: 'Email harus diisi.', path: ['email'] });
     if (!data.ktp) ctx.addIssue({ code: 'custom', message: 'Nomor KTP harus diisi.', path: ['ktp'] });
-    if (!data.sim) ctx.addIssue({ code: 'custom', message: 'Nomor SIM C harus diisi.', path: ['sim'] });
     if (!data.currentDomicile) ctx.addIssue({ code: 'custom', message: 'Domisili harus diisi.', path: ['currentDomicile'] });
     if (!data.workLocation) ctx.addIssue({ code: 'custom', message: 'Pekerjaan/lokasi kerja harus diisi.', path: ['workLocation'] });
   }

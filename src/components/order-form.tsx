@@ -36,7 +36,7 @@ type FieldName = keyof RentalFormValues;
 const steps = [
   { id: '01', name: 'Status Penyewa', fields: ['previousCustomer'] as FieldName[] },
   { id: '02', name: 'Informasi Lengkap', fields: [
-    'name', 'phone', 'email', 'ktp', 'sim', 'currentDomicile', 'workLocation', 
+    'name', 'phone', 'email', 'ktp', 'currentDomicile', 'workLocation', 
     'socialMediaPlatform', 'socialMediaUsername', 'previousInvoice', 'desiredMotor', 
     'rentalStartDate', 'rentalStartTime', 'rentalEndDate', 'rentalEndTime', 'unitCount', 
     'personCount', 'pickupMethod', 'deliveryAddress', 'usagePurpose', 'destination', 
@@ -61,7 +61,6 @@ export function OrderForm() {
       email: '',
       phone: '',
       ktp: '',
-      sim: '',
       currentDomicile: '',
       workLocation: '',
       socialMediaPlatform: undefined,
@@ -197,11 +196,7 @@ export function OrderForm() {
           <FormLabel className="text-lg font-semibold text-center block mb-6">Apakah Anda pernah menyewa di RMC sebelumnya?</FormLabel>
           <FormControl>
             <RadioGroup
-              onValueChange={(value) => {
-                field.onChange(value);
-                // Automatically move to next step after selection
-                setTimeout(() => next(), 100);
-              }}
+              onValueChange={field.onChange}
               defaultValue={field.value}
               className="flex flex-col md:flex-row gap-4 justify-center"
             >
@@ -255,7 +250,6 @@ export function OrderForm() {
                   <div className="space-y-6">
                     <FormField control={form.control} name="email" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Email</FormLabel><FormControl className="md:col-span-3"><Input type="email" placeholder="email@anda.com" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
                     <FormField control={form.control} name="ktp" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>No. KTP</FormLabel><FormControl className="md:col-span-3"><Input placeholder="16 digit nomor KTP" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
-                    <FormField control={form.control} name="sim" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>No. SIM C</FormLabel><FormControl className="md:col-span-3"><Input placeholder="Nomor SIM C aktif" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
                     <FormField control={form.control} name="currentDomicile" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Domisili Sekarang</FormLabel><FormControl className="md:col-span-3"><Input placeholder="cth: Cengkareng Timur" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
                     <FormField control={form.control} name="workLocation" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Pekerjaan / Lokasi</FormLabel><FormControl className="md:col-span-3"><Input placeholder="cth: Karyawan Swasta / Kantor di Daan Mogot" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
                     <div className={itemGridStyles}>
@@ -372,13 +366,13 @@ export function OrderForm() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-8 pt-5">
-            {currentStep === 0 && (
+        <div className="mt-8 pt-5 space-y-8">
+             {currentStep === steps.length - 1 && (
                 <FormField
                 control={form.control}
                 name="disclaimerAgreed"
                 render={({ field }) => (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 bg-background/20 mt-8">
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 bg-background/20">
                     <FormControl>
                         <Checkbox
                         checked={field.value}
@@ -395,21 +389,21 @@ export function OrderForm() {
                 )}
                 />
             )}
-            <div className="flex gap-4 justify-center mt-8">
+            <div className="flex gap-4 justify-center">
               {currentStep > 0 && (
                 <Button type="button" onClick={prev} variant="outline" disabled={isLoading}>
                   <ArrowLeft className="mr-2 h-4 w-4" /> Kembali
                 </Button>
               )}
 
-              {currentStep < steps.length - 1 && currentStep > 0 && (
+              {currentStep < steps.length - 1 && (
                  <Button type="button" onClick={next} disabled={isLoading}>
                    Lanjut <ArrowRight className="ml-2 h-4 w-4" />
                  </Button>
               )}
 
               {currentStep === steps.length - 1 && (
-                <Button type="submit" disabled={isLoading} size="lg" className="shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300">
+                <Button type="submit" disabled={isLoading || !form.watch('disclaimerAgreed')} size="lg" className="shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300">
                     {isLoading ? (
                     <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Memproses...</>
                     ) : (
