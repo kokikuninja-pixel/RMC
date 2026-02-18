@@ -10,9 +10,9 @@ import { Card } from '@/components/ui/card';
 import type { Metadata } from 'next';
 
 interface MotorDetailPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
@@ -22,7 +22,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: MotorDetailPageProps): Promise<Metadata> {
-    const motor = motorInventory.find(m => m.id === params.id);
+    const { id } = await params;
+    const motor = motorInventory.find(m => m.id === id);
   
     if (!motor) {
       return {
@@ -49,8 +50,9 @@ export async function generateMetadata({ params }: MotorDetailPageProps): Promis
     };
   }
 
-export default function MotorDetailPage({ params }: MotorDetailPageProps) {
-  const motor = motorInventory.find(m => m.id === params.id);
+export default async function MotorDetailPage({ params }: MotorDetailPageProps) {
+  const { id } = await params;
+  const motor = motorInventory.find(m => m.id === id);
 
   if (!motor) {
     notFound();

@@ -6,6 +6,11 @@ import { Timestamp } from 'firebase-admin/firestore';
 
 export async function POST(request: Request) {
   try {
+    // Ensure database is available
+    if (!db) {
+      throw new Error('Database connection not established.');
+    }
+
     const body = await request.json();
     const validatedData = rentalFormSchema.parse(body);
 
@@ -57,9 +62,9 @@ export async function POST(request: Request) {
       },
       request: {
         desiredMotor,
-        rentalStartDate: Timestamp.fromDate(rentalStartDate),
+        rentalStartDate: Timestamp.fromDate(new Date(rentalStartDate)),
         rentalStartTime,
-        rentalEndDate: Timestamp.fromDate(rentalEndDate),
+        rentalEndDate: Timestamp.fromDate(new Date(rentalEndDate)),
         rentalEndTime,
         unitCount,
         personCount,
@@ -89,7 +94,7 @@ export async function POST(request: Request) {
     
     console.error('API Error:', error);
     return NextResponse.json(
-      { error: 'An internal server error occurred.' },
+      { error: error instanceof Error ? error.message : 'An internal server error occurred.' },
       { status: 500 }
     );
   }

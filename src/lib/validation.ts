@@ -30,9 +30,9 @@ export const rentalFormSchema = z.object({
 
   // Rental Details
   desiredMotor: z.string({ required_error: "Silakan pilih jenis motor." }),
-  rentalStartDate: z.date({ required_error: "Tanggal mulai sewa harus diisi." }),
+  rentalStartDate: z.coerce.date({ required_error: "Tanggal mulai sewa harus diisi." }),
   rentalStartTime: z.string({ required_error: "Jam mulai sewa harus diisi." }),
-  rentalEndDate: z.date({ required_error: "Tanggal selesai sewa harus diisi." }),
+  rentalEndDate: z.coerce.date({ required_error: "Tanggal selesai sewa harus diisi." }),
   rentalEndTime: z.string({ required_error: "Jam selesai sewa harus diisi." }),
   unitCount: z.coerce.number().min(1, "Jumlah unit minimal 1."),
   personCount: z.coerce.number().min(1, "Jumlah orang minimal 1."),
