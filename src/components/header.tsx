@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -13,7 +12,7 @@ const navLinks = [
   { href: '/armada', label: 'Armada' },
   { href: '/harga', label: 'Harga' },
   { href: '/galeri', label: 'Galeri' },
-  { href: '/#tentang-kami', label: 'Tentang Kami' },
+  { href: '/tentang-kami', label: 'Tentang Kami' },
   { href: '/#lokasi', label: 'Lokasi' },
   { href: '/snk', label: 'S&K' },
 ];
@@ -44,14 +43,16 @@ export function Header() {
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    setIsMenuOpen(false);
     if (href.startsWith('/#')) {
+      setIsMenuOpen(false);
       e.preventDefault();
       const targetId = href.substring(2);
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
         targetElement.scrollIntoView({ behavior: 'smooth' });
       }
+    } else {
+      setIsMenuOpen(false);
     }
   };
 
