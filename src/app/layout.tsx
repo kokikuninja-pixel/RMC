@@ -1,5 +1,4 @@
-
-import { GoogleTagManager } from '@next/third-parties/google';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import type {Metadata} from 'next';
 import { Montserrat, Roboto } from 'next/font/google';
 import './globals.css';
@@ -153,7 +152,7 @@ export default function RootLayout({
         fontHeadline.variable,
         fontBody.variable
         )}>
-        <GoogleTagManager gtmId="s" />
+        <GoogleAnalytics gaId="AW-17928051440" />
         <Header />
         <main className="flex-1 pt-20 md:pt-24">{children}</main>
         <Footer />
