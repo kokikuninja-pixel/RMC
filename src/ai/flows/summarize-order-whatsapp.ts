@@ -39,6 +39,12 @@ const SummarizeOrderForWhatsAppOutputSchema = z.object({
 });
 export type SummarizeOrderForWhatsAppOutput = z.infer<typeof SummarizeOrderForWhatsAppOutputSchema>;
 
+// Internal schema for the prompt input to include pre-formatted labels
+const PromptInputSchema = SummarizeOrderForWhatsAppInputSchema.extend({
+  customerStatusLabel: z.string(),
+  pickupMethodLabel: z.string(),
+});
+
 export async function summarizeOrderForWhatsApp(
   input: SummarizeOrderForWhatsAppInput
 ): Promise<SummarizeOrderForWhatsAppOutput> {
@@ -47,12 +53,12 @@ export async function summarizeOrderForWhatsApp(
 
 const summarizeOrderPrompt = ai.definePrompt({
   name: 'summarizeOrderPrompt',
-  input: {schema: SummarizeOrderForWhatsAppInputSchema},
+  input: {schema: PromptInputSchema},
   output: {schema: SummarizeOrderForWhatsAppOutputSchema},
   prompt: `Halo Admin RMC! 👋
 Saya ingin mengajukan permintaan sewa motor melalui website:
 
-*Status:* {{#if (eq previousCustomer "yes")}}Pelanggan Setia (RO){{else}}Pelanggan Baru{{/if}}
+*Status:* {{{customerStatusLabel}}}
 *Nama:* {{{name}}}
 *WhatsApp:* {{{phone}}}
 {{#if email}}*Email:* {{{email}}}{{/if}}
@@ -65,7 +71,7 @@ Saya ingin mengajukan permintaan sewa motor melalui website:
 *Tgl. Mulai:* {{{rentalStartDate}}} (Jam {{{rentalStartTime}}})
 *Tgl. Selesai:* {{{rentalEndDate}}} (Jam {{{rentalEndTime}}})
 
-*Metode:* {{#if (eq pickupMethod "branch")}}Ambil di Garasi{{else}}Antar ke Alamat{{/if}}
+*Metode:* {{{pickupMethodLabel}}}
 {{#if deliveryAddress}}*Alamat:* {{{deliveryAddress}}}{{/if}}
 
 *Kebutuhan:* {{{usagePurpose}}}
@@ -83,7 +89,15 @@ const summarizeOrderForWhatsAppFlow = ai.defineFlow(
     outputSchema: SummarizeOrderForWhatsAppOutputSchema,
   },
   async input => {
-    const {output} = await summarizeOrderPrompt(input);
+    // Process labels in TypeScript instead of Handlebars 'eq' helper
+    const customerStatusLabel = input.previousCustomer === 'yes' ? 'Pelanggan Setia (RO)' : 'Pelanggan Baru';
+    const pickupMethodLabel = input.pickupMethod === 'branch' ? 'Ambil di Garasi' : 'Antar ke Alamat';
+
+    const {output} = await summarizeOrderPrompt({
+      ...input,
+      customerStatusLabel,
+      pickupMethodLabel,
+    });
     return output!;
   }
 );
