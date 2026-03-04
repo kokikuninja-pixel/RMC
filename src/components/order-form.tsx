@@ -26,10 +26,10 @@ import { Card, CardContent } from './ui/card';
 import { Progress } from './ui/progress';
 import { Tiktok } from './icons/tiktok';
 import { WhatsappIcon } from './icons/whatsapp';
+import { summarizeOrderForWhatsApp } from '@/ai/flows/summarize-order-whatsapp';
 
 type SubmissionResult = {
   success: boolean;
-  id: string;
   whatsappUrl: string;
 } | null;
 
@@ -47,7 +47,6 @@ const steps = [
   { id: '03', name: 'Review & Kirim' },
 ];
 
-// Move step contents outside to prevent focus loss due to remounting
 function Step1Content({ form }: { form: UseFormReturn<RentalFormValues> }) {
   return (
     <div className="space-y-6">
@@ -76,7 +75,7 @@ function Step1Content({ form }: { form: UseFormReturn<RentalFormValues> }) {
                         field.value === option.value && "border-primary bg-primary/5"
                     )}>
                         <User className={cn("h-12 w-12 mb-4", field.value === option.value ? "text-primary" : "text-muted-foreground")} />
-                        <span className="font-bold text-lg">{option.label}</span>
+                        <span className="font-bold text-lg text-center leading-tight">{option.label}</span>
                     </FormLabel>
                     </FormItem>
                 ))}
@@ -312,38 +311,48 @@ export function OrderForm() {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/booking', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+      // Menggunakan Genkit Flow secara langsung untuk mendapatkan ringkasan WhatsApp
+      const { summary } = await summarizeOrderForWhatsApp({
+        previousCustomer: data.previousCustomer,
+        name: data.name,
+        phone: data.phone,
+        email: data.email || '',
+        ktp: data.ktp || '',
+        currentDomicile: data.currentDomicile || '',
+        workLocation: data.workLocation || '',
+        desiredMotor: data.desiredMotor,
+        rentalStartDate: format(new Date(data.rentalStartDate), 'dd MMM yyyy'),
+        rentalStartTime: data.rentalStartTime,
+        rentalEndDate: format(new Date(data.rentalEndDate), 'dd MMM yyyy'),
+        rentalEndTime: data.rentalEndTime,
+        unitCount: data.unitCount,
+        personCount: data.personCount,
+        pickupMethod: data.pickupMethod,
+        deliveryAddress: data.deliveryAddress || '',
+        usagePurpose: data.usagePurpose,
+        destination: data.destination,
+        sourceOfInformation: data.sourceOfInformation,
       });
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || 'Gagal mengirim permintaan sewa.');
-      }
-      
-      const whatsappUrl = `https://wa.me/6285280745696?text=${encodeURIComponent(result.whatsappSummary)}`;
+      const whatsappUrl = `https://wa.me/6285280745696?text=${encodeURIComponent(summary)}`;
       
       setSubmissionResult({ 
         success: true, 
-        id: result.id,
         whatsappUrl: whatsappUrl
       });
 
-      setTimeout(() => {
-        window.open(whatsappUrl, '_blank');
-      }, 2000);
+      // Buka WhatsApp di tab baru
+      window.open(whatsappUrl, '_blank');
 
       form.reset();
       setCurrentStep(0);
 
     } catch (error) {
+      console.error('Submission error:', error);
       toast({
         variant: 'destructive',
-        title: 'Gagal Mengirim Permintaan',
-        description: error instanceof Error ? error.message : 'Terjadi kesalahan pada server.',
+        title: 'Gagal Menghasilkan Ringkasan',
+        description: 'Terjadi kesalahan saat memproses permintaan Anda. Silakan coba lagi.',
       });
     } finally {
       setIsLoading(false);
@@ -360,28 +369,24 @@ export function OrderForm() {
     return (
       <Card className="bg-primary/10 border-primary/20 text-center p-8 flex flex-col items-center">
         <CheckCircle className="h-20 w-20 text-primary mb-6 animate-bounce" />
-        <h3 className="text-3xl font-extrabold text-foreground">Permintaan Terkirim!</h3>
-        <p className="text-muted-foreground mt-4">Nomor Referensi Anda:</p>
-        <div className="bg-background border-2 border-primary/30 px-6 py-3 rounded-xl my-4 shadow-inner">
-            <p className="font-mono text-2xl text-primary font-black tracking-widest">{submissionResult.id}</p>
-        </div>
-        <div className="max-w-md space-y-6">
-            <p className="text-muted-foreground text-sm">
-                Permintaan Anda telah tercatat di sistem kami. Kami sedang mengalihkan Anda ke <strong>WhatsApp</strong> untuk konfirmasi unit oleh admin.
-            </p>
-            
-            <Button asChild size="lg" className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white">
+        <h3 className="text-3xl font-extrabold text-foreground">Hampir Selesai!</h3>
+        <p className="text-muted-foreground mt-4 mb-8">
+            Ringkasan permintaan Anda telah disiapkan oleh AI. Silakan klik tombol di bawah untuk mengirimkannya ke Admin kami via WhatsApp.
+        </p>
+        
+        <div className="max-w-md w-full space-y-6">
+            <Button asChild size="lg" className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white shadow-xl shadow-[#25D366]/20 py-8 text-xl font-bold">
                 <a href={submissionResult.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    <WhatsappIcon className="mr-2 h-6 w-6" /> Hubungi via WhatsApp Sekarang
+                    <WhatsappIcon className="mr-3 h-8 w-8" /> Kirim ke WhatsApp
                 </a>
             </Button>
 
             <div className="flex items-center gap-2 text-xs bg-muted/50 p-3 rounded-md text-left">
                 <Info className="h-4 w-4 shrink-0 text-primary" />
-                <span>Jika WhatsApp tidak terbuka otomatis, silakan klik tombol hijau di atas.</span>
+                <span>Jika WhatsApp tidak terbuka otomatis, silakan klik tombol hijau di atas. Admin akan segera merespon ketersediaan unit.</span>
             </div>
         </div>
-        <Button onClick={resetForm} variant="outline" className="mt-8">
+        <Button onClick={resetForm} variant="outline" className="mt-12">
             <RotateCcw className="mr-2 h-4 w-4" />
             Buat Permintaan Baru
         </Button>
@@ -405,7 +410,7 @@ export function OrderForm() {
                   {currentStep > index ? <CheckCircle className="h-6 w-6" /> : step.id}
                 </div>
                 <span className={cn(
-                  "text-[10px] mt-2 font-bold uppercase tracking-widest",
+                  "text-[10px] mt-2 font-bold uppercase tracking-widest text-center",
                   currentStep >= index ? "text-foreground" : "text-muted-foreground"
                 )}>{step.name}</span>
               </div>
@@ -478,9 +483,9 @@ export function OrderForm() {
                     className="w-full sm:w-auto px-12 shadow-xl shadow-primary/20 hover:scale-105 transition-all"
                 >
                     {isLoading ? (
-                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Mengirim...</>
+                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Memproses AI...</>
                     ) : (
-                    <><Send className="mr-2 h-5 w-5" /> Ajukan Sewa & Chat WA</>
+                    <><Send className="mr-2 h-5 w-5" /> Lanjut ke WhatsApp</>
                     )}
                 </Button>
               )}
