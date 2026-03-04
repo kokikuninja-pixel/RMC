@@ -3,6 +3,8 @@ import { z } from 'zod';
 import { db } from '@/lib/firebase-admin';
 import { rentalFormSchema } from '@/lib/validation';
 import { Timestamp } from 'firebase-admin/firestore';
+import { summarizeOrderForWhatsApp } from '@/ai/flows/summarize-order-whatsapp';
+import { format } from 'date-fns';
 
 export async function POST(request: Request) {
   try {
@@ -78,10 +80,38 @@ export async function POST(request: Request) {
       createdAt: Timestamp.now(),
     };
 
+    // Save to Firestore
     const submissionRef = await db.collection('submissions').add(submission);
 
+    // Generate WhatsApp Summary using AI
+    const { summary } = await summarizeOrderForWhatsApp({
+      previousCustomer,
+      name,
+      phone,
+      email,
+      ktp,
+      currentDomicile,
+      workLocation,
+      desiredMotor,
+      rentalStartDate: format(new Date(rentalStartDate), 'dd MMM yyyy'),
+      rentalStartTime,
+      rentalEndDate: format(new Date(rentalEndDate), 'dd MMM yyyy'),
+      rentalEndTime,
+      unitCount,
+      personCount,
+      pickupMethod,
+      deliveryAddress,
+      usagePurpose,
+      destination,
+      sourceOfInformation,
+    });
+
     return NextResponse.json(
-      { message: 'Submission created successfully', id: submissionRef.id },
+      { 
+        message: 'Submission created successfully', 
+        id: submissionRef.id,
+        whatsappSummary: summary
+      },
       { status: 201 }
     );
   } catch (error) {

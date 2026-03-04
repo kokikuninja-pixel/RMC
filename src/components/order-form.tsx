@@ -25,10 +25,12 @@ import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from './ui/card';
 import { Progress } from './ui/progress';
 import { Tiktok } from './icons/tiktok';
+import { WhatsappIcon } from './icons/whatsapp';
 
 type SubmissionResult = {
   success: boolean;
   id: string;
+  whatsappUrl: string;
 } | null;
 
 type FieldName = keyof RentalFormValues;
@@ -146,7 +148,19 @@ export function OrderForm() {
         throw new Error(result.error || 'Gagal mengirim permintaan sewa.');
       }
       
-      setSubmissionResult({ success: true, id: result.id });
+      const whatsappUrl = `https://wa.me/6285280745696?text=${encodeURIComponent(result.whatsappSummary)}`;
+      
+      setSubmissionResult({ 
+        success: true, 
+        id: result.id,
+        whatsappUrl: whatsappUrl
+      });
+
+      // Automatically redirect to WhatsApp after 2 seconds
+      setTimeout(() => {
+        window.open(whatsappUrl, '_blank');
+      }, 2000);
+
       form.reset();
       setCurrentStep(0);
 
@@ -176,13 +190,20 @@ export function OrderForm() {
         <div className="bg-background border-2 border-primary/30 px-6 py-3 rounded-xl my-4 shadow-inner">
             <p className="font-mono text-2xl text-primary font-black tracking-widest">{submissionResult.id}</p>
         </div>
-        <div className="max-w-md space-y-4">
+        <div className="max-w-md space-y-6">
             <p className="text-muted-foreground text-sm">
-                Harap simpan nomor referensi di atas. Tim admin RMC akan segera melakukan verifikasi data dan menghubungi Anda melalui <strong>WhatsApp</strong> untuk konfirmasi unit.
+                Permintaan Anda telah tercatat di sistem kami. Kami sedang mengalihkan Anda ke <strong>WhatsApp</strong> untuk konfirmasi unit oleh admin.
             </p>
+            
+            <Button asChild size="lg" className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white">
+                <a href={submissionResult.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    <WhatsappIcon className="mr-2 h-6 w-6" /> Hubungi via WhatsApp Sekarang
+                </a>
+            </Button>
+
             <div className="flex items-center gap-2 text-xs bg-muted/50 p-3 rounded-md text-left">
                 <Info className="h-4 w-4 shrink-0 text-primary" />
-                <span>Pengajuan di luar jam operasional (08:00 - 21:00) akan diproses di hari kerja berikutnya.</span>
+                <span>Jika WhatsApp tidak terbuka otomatis, silakan klik tombol hijau di atas.</span>
             </div>
         </div>
         <Button onClick={resetForm} variant="outline" className="mt-8">
@@ -441,7 +462,7 @@ export function OrderForm() {
                     {isLoading ? (
                     <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Mengirim...</>
                     ) : (
-                    <><Send className="mr-2 h-5 w-5" /> Ajukan Sewa Sekarang</>
+                    <><Send className="mr-2 h-5 w-5" /> Ajukan Sewa & Chat WA</>
                     )}
                 </Button>
               )}

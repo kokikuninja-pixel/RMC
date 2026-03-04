@@ -12,15 +12,13 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SummarizeOrderForWhatsAppInputSchema = z.object({
+  previousCustomer: z.string().describe('Whether the customer is returning or new.'),
   name: z.string().describe('The name of the customer.'),
-  email: z.string().describe('The email of the customer.'),
-  ktpOrigin: z.string().describe('The KTP origin of the customer.'),
-  currentDomicile: z.string().describe('The current domicile of the customer.'),
-  workLocation: z.string().describe('The work location of the customer.'),
-  workDuration: z
-    .string()
-    .optional()
-    .describe('How long the customer has been working in Cengkareng (if applicable).'),
+  phone: z.string().describe('The phone number of the customer.'),
+  email: z.string().optional().describe('The email of the customer.'),
+  ktp: z.string().optional().describe('The KTP number of the customer.'),
+  currentDomicile: z.string().optional().describe('The current domicile of the customer.'),
+  workLocation: z.string().optional().describe('The work location of the customer.'),
   desiredMotor: z.string().describe('The desired motorcycle.'),
   rentalStartDate: z.string().describe('The rental start date.'),
   rentalStartTime: z.string().describe('The rental start time.'),
@@ -28,9 +26,11 @@ const SummarizeOrderForWhatsAppInputSchema = z.object({
   rentalEndTime: z.string().describe('The rental end time.'),
   unitCount: z.number().describe('The number of motorcycle units being rented.'),
   personCount: z.number().describe('The number of people the rental is for.'),
-  usagePurpose: z.string().describe('The purpose for using the motorcycle (e.g., tourism, project).'),
+  pickupMethod: z.string().describe('How the unit will be picked up (branch or delivery).'),
+  deliveryAddress: z.string().optional().describe('The delivery address if applicable.'),
+  usagePurpose: z.string().describe('The purpose for using the motorcycle.'),
   destination: z.string().describe('The intended travel destination(s).'),
-  domain: z.string().optional().describe('The domain the request is sent from.'),
+  sourceOfInformation: z.string().describe('Where the customer heard about RMC.'),
 });
 export type SummarizeOrderForWhatsAppInput = z.infer<typeof SummarizeOrderForWhatsAppInputSchema>;
 
@@ -50,27 +50,30 @@ const summarizeOrderPrompt = ai.definePrompt({
   input: {schema: SummarizeOrderForWhatsAppInputSchema},
   output: {schema: SummarizeOrderForWhatsAppOutputSchema},
   prompt: `Halo Admin RMC! 👋
-Saya ingin mengajukan penyewaan motor:
+Saya ingin mengajukan permintaan sewa motor melalui website:
 
-Nama: {{{name}}}
-Email: {{{email}}}
-Asal KTP: {{{ktpOrigin}}}
-Domisili: {{{currentDomicile}}}
-Lokasi Kerja: {{{workLocation}}}
-{{#if workDuration}}
-Lama di Cengkareng: {{{workDuration}}}
-{{/if}}
-Unit Motor: {{{desiredMotor}}}
-Tgl. Mulai: {{{rentalStartDate}}} jam {{{rentalStartTime}}}
-Tgl. Selesai: {{{rentalEndDate}}} jam {{{rentalEndTime}}}
-Jumlah Unit: {{{unitCount}}} unit
-Jumlah Orang: {{{personCount}}} orang
-Kebutuhan: {{{usagePurpose}}}
-Tujuan: {{{destination}}}
+*Status:* {{#if (eq previousCustomer "yes")}}Pelanggan Setia (RO){{else}}Pelanggan Baru{{/if}}
+*Nama:* {{{name}}}
+*WhatsApp:* {{{phone}}}
+{{#if email}}*Email:* {{{email}}}{{/if}}
+{{#if ktp}}*KTP:* {{{ktp}}}{{/if}}
+{{#if currentDomicile}}*Domisili:* {{{currentDomicile}}}{{/if}}
+{{#if workLocation}}*Pekerjaan:* {{{workLocation}}}{{/if}}
 
-Mohon info ketersediaan unitnya, min!
+*Unit Motor:* {{{desiredMotor}}}
+*Jumlah:* {{{unitCount}}} Unit ({{{personCount}}} Orang)
+*Tgl. Mulai:* {{{rentalStartDate}}} (Jam {{{rentalStartTime}}})
+*Tgl. Selesai:* {{{rentalEndDate}}} (Jam {{{rentalEndTime}}})
 
-Dikirim dari {{{domain}}}`,
+*Metode:* {{#if (eq pickupMethod "branch")}}Ambil di Garasi{{else}}Antar ke Alamat{{/if}}
+{{#if deliveryAddress}}*Alamat:* {{{deliveryAddress}}}{{/if}}
+
+*Kebutuhan:* {{{usagePurpose}}}
+*Tujuan:* {{{destination}}}
+
+*Info dari:* {{{sourceOfInformation}}}
+
+Mohon info ketersediaan unitnya, min! Terima kasih.`,
 });
 
 const summarizeOrderForWhatsAppFlow = ai.defineFlow(
