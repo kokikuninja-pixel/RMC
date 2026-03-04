@@ -8,9 +8,16 @@ import { format } from 'date-fns';
 
 export async function POST(request: Request) {
   try {
-    // Ensure database is available
+    // Pastikan koneksi database tersedia
     if (!db) {
-      throw new Error('Database connection not established.');
+      console.error('Firestore Database object is null. Check Firebase Admin initialization.');
+      return NextResponse.json(
+        { 
+          error: 'Koneksi database gagal.', 
+          details: 'Pastikan FIREBASE_ADMIN_CONFIG sudah disetel atau database Firestore sudah diaktifkan di Firebase Console.' 
+        },
+        { status: 500 }
+      );
     }
 
     const body = await request.json();
@@ -44,6 +51,7 @@ export async function POST(request: Request) {
       destination,
     } = validatedData;
     
+    // Default branch ID (dapat dikembangkan menjadi dinamis nantinya)
     const branchId = "cengkareng";
 
     const submission = {
@@ -80,18 +88,18 @@ export async function POST(request: Request) {
       createdAt: Timestamp.now(),
     };
 
-    // Save to Firestore
+    // Simpan ke Firestore
     const submissionRef = await db.collection('submissions').add(submission);
 
-    // Generate WhatsApp Summary using AI
+    // Generate Ringkasan WhatsApp menggunakan AI Genkit
     const { summary } = await summarizeOrderForWhatsApp({
       previousCustomer,
       name,
       phone,
-      email,
-      ktp,
-      currentDomicile,
-      workLocation,
+      email: email || '',
+      ktp: ktp || '',
+      currentDomicile: currentDomicile || '',
+      workLocation: workLocation || '',
       desiredMotor,
       rentalStartDate: format(new Date(rentalStartDate), 'dd MMM yyyy'),
       rentalStartTime,
@@ -100,7 +108,7 @@ export async function POST(request: Request) {
       unitCount,
       personCount,
       pickupMethod,
-      deliveryAddress,
+      deliveryAddress: deliveryAddress || '',
       usagePurpose,
       destination,
       sourceOfInformation,
@@ -108,7 +116,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       { 
-        message: 'Submission created successfully', 
+        message: 'Permintaan sewa berhasil dibuat', 
         id: submissionRef.id,
         whatsappSummary: summary
       },
@@ -117,14 +125,14 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid data provided.', details: error.errors },
+        { error: 'Data yang diberikan tidak valid.', details: error.errors },
         { status: 400 }
       );
     }
     
     console.error('API Error:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'An internal server error occurred.' },
+      { error: error instanceof Error ? error.message : 'Terjadi kesalahan internal pada server.' },
       { status: 500 }
     );
   }
