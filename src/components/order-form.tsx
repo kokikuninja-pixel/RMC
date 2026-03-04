@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useForm, FieldErrors } from 'react-hook-form';
+import { useState, useEffect, useMemo } from 'react';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { format } from 'date-fns';
-import { Calendar as CalendarIcon, Loader2, Send, CheckCircle, RotateCcw, ArrowRight, ArrowLeft, Instagram, Facebook, Tv, User, Bike, CircleCheck, Info } from 'lucide-react';
+import { format, differenceInDays } from 'date-fns';
+import { Calendar as CalendarIcon, Loader2, Send, CheckCircle, RotateCcw, ArrowRight, ArrowLeft, Instagram, Facebook, User, Info } from 'lucide-react';
 import { id } from 'date-fns/locale';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -93,9 +93,17 @@ export function OrderForm() {
     }
   }, [searchParams, form]);
 
-  const previousCustomer = form.watch('previousCustomer');
-  const pickupMethod = form.watch('pickupMethod');
-  const rentalStartDate = form.watch('rentalStartDate');
+  const formData = form.watch();
+  const { previousCustomer, pickupMethod, rentalStartDate, rentalEndDate, desiredMotor, unitCount } = formData;
+
+  const estimatedPrice = useMemo(() => {
+    if (!desiredMotor || !rentalStartDate || !rentalEndDate) return 0;
+    const motor = motorInventory.find(m => m.name === desiredMotor);
+    if (!motor) return 0;
+    
+    const days = Math.max(1, differenceInDays(new Date(rentalEndDate), new Date(rentalStartDate)) + 1);
+    return motor.price * days * (unitCount || 1);
+  }, [desiredMotor, rentalStartDate, rentalEndDate, unitCount]);
 
   const timeOptions = Array.from({ length: (21 - 5) + 1 }, (_, i) => {
     const hour = 5 + i;
@@ -122,12 +130,8 @@ export function OrderForm() {
   }
 
   async function onSubmit(data: RentalFormValues) {
-    if (data.honeypot) {
-      console.log('Bot submission detected and blocked.');
-      return;
-    }
+    if (data.honeypot) return;
     setIsLoading(true);
-    setSubmissionResult(null);
 
     try {
       const response = await fetch('/api/booking', {
@@ -147,11 +151,10 @@ export function OrderForm() {
       setCurrentStep(0);
 
     } catch (error) {
-      console.error('Error submitting booking request:', error);
       toast({
         variant: 'destructive',
         title: 'Gagal Mengirim Permintaan',
-        description: error instanceof Error ? error.message : 'Terjadi kesalahan pada server. Silakan coba lagi.',
+        description: error instanceof Error ? error.message : 'Terjadi kesalahan pada server.',
       });
     } finally {
       setIsLoading(false);
@@ -164,21 +167,24 @@ export function OrderForm() {
     setCurrentStep(0);
   }
 
-  const inputStyles = "bg-input text-foreground placeholder:text-muted-foreground";
-  const labelStyles = "md:text-right text-secondary-foreground/80";
-  const itemGridStyles = "grid grid-cols-1 md:grid-cols-4 items-center gap-x-4 space-y-2 md:space-y-0";
-  const messageStyles = "md:col-start-2 md:col-span-3";
-
   if (submissionResult?.success) {
     return (
       <Card className="bg-primary/10 border-primary/20 text-center p-8 flex flex-col items-center">
-        <CheckCircle className="h-16 w-16 text-primary mb-4" />
-        <h3 className="text-2xl font-bold text-foreground">Permintaan Terkirim!</h3>
-        <p className="text-muted-foreground mt-2">Nomor Referensi Anda:</p>
-        <p className="font-mono text-lg text-primary font-bold my-2 bg-primary/20 px-3 py-1 rounded-md">{submissionResult.id}</p>
-        <p className="text-muted-foreground mt-2 max-w-sm">
-          Tim kami akan segera melakukan verifikasi dan menghubungi Anda via WhatsApp untuk konfirmasi ketersediaan unit dan harga final.
-        </p>
+        <CheckCircle className="h-20 w-20 text-primary mb-6 animate-bounce" />
+        <h3 className="text-3xl font-extrabold text-foreground">Permintaan Terkirim!</h3>
+        <p className="text-muted-foreground mt-4">Nomor Referensi Anda:</p>
+        <div className="bg-background border-2 border-primary/30 px-6 py-3 rounded-xl my-4 shadow-inner">
+            <p className="font-mono text-2xl text-primary font-black tracking-widest">{submissionResult.id}</p>
+        </div>
+        <div className="max-w-md space-y-4">
+            <p className="text-muted-foreground text-sm">
+                Harap simpan nomor referensi di atas. Tim admin RMC akan segera melakukan verifikasi data dan menghubungi Anda melalui <strong>WhatsApp</strong> untuk konfirmasi unit.
+            </p>
+            <div className="flex items-center gap-2 text-xs bg-muted/50 p-3 rounded-md text-left">
+                <Info className="h-4 w-4 shrink-0 text-primary" />
+                <span>Pengajuan di luar jam operasional (08:00 - 21:00) akan diproses di hari kerja berikutnya.</span>
+            </div>
+        </div>
         <Button onClick={resetForm} variant="outline" className="mt-8">
             <RotateCcw className="mr-2 h-4 w-4" />
             Buat Permintaan Baru
@@ -188,130 +194,165 @@ export function OrderForm() {
   }
 
   const Step1Content = () => (
-    <FormField
-      control={form.control}
-      name="previousCustomer"
-      render={({ field }) => (
-        <FormItem>
-          <FormLabel className="text-lg font-semibold text-center block mb-6">Apakah Anda pernah menyewa di RMC sebelumnya?</FormLabel>
-          <FormControl>
-            <RadioGroup
-              onValueChange={field.onChange}
-              defaultValue={field.value}
-              className="flex flex-col md:flex-row gap-4 justify-center"
-            >
-              {[
-                { value: 'no', label: 'Belum, ini pertama kali' },
-                { value: 'yes', label: 'Ya, saya pelanggan setia' },
-              ].map(option => (
-                <FormItem key={option.value} className="flex-1">
-                  <FormControl>
-                    <RadioGroupItem value={option.value} className="sr-only" />
-                  </FormControl>
-                  <FormLabel className={cn(
-                    "flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground cursor-pointer transition-all",
-                    field.value === option.value && "border-primary"
-                  )}>
-                    <User className="h-8 w-8 mb-2" />
-                    <span className="font-semibold">{option.label}</span>
-                  </FormLabel>
-                </FormItem>
-              ))}
-            </RadioGroup>
-          </FormControl>
-          <div className="text-center">
-            <FormMessage />
-          </div>
-        </FormItem>
-      )}
-    />
+    <div className="space-y-6">
+        <h3 className="text-xl font-bold text-center">Status Penyewa</h3>
+        <FormField
+        control={form.control}
+        name="previousCustomer"
+        render={({ field }) => (
+            <FormItem>
+            <FormControl>
+                <RadioGroup
+                onValueChange={field.onChange}
+                defaultValue={field.value}
+                className="flex flex-col md:flex-row gap-4 justify-center"
+                >
+                {[
+                    { value: 'no', label: 'Belum, ini pertama kali' },
+                    { value: 'yes', label: 'Ya, saya pelanggan setia' },
+                ].map(option => (
+                    <FormItem key={option.value} className="flex-1">
+                    <FormControl>
+                        <RadioGroupItem value={option.value} className="sr-only" />
+                    </FormControl>
+                    <FormLabel className={cn(
+                        "flex flex-col items-center justify-center rounded-xl border-2 border-muted bg-popover p-8 hover:bg-accent hover:text-accent-foreground cursor-pointer transition-all h-full",
+                        field.value === option.value && "border-primary bg-primary/5"
+                    )}>
+                        <User className={cn("h-12 w-12 mb-4", field.value === option.value ? "text-primary" : "text-muted-foreground")} />
+                        <span className="font-bold text-lg">{option.label}</span>
+                    </FormLabel>
+                    </FormItem>
+                ))}
+                </RadioGroup>
+            </FormControl>
+            <div className="text-center">
+                <FormMessage />
+            </div>
+            </FormItem>
+        )}
+        />
+    </div>
   );
 
   const Step2Content = () => (
-     <fieldset disabled={isLoading} className="space-y-6">
+     <fieldset disabled={isLoading} className="space-y-8">
         {previousCustomer && (
-            <div className="space-y-6 overflow-hidden">
-                <h3 className="font-semibold text-lg border-b pb-2 mb-6">Data Diri</h3>
-                <FormField control={form.control} name="name" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Nama Lengkap</FormLabel><FormControl className="md:col-span-3"><Input placeholder="Sesuai KTP" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
-                <FormField control={form.control} name="phone" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>No. WhatsApp</FormLabel><FormControl className="md:col-span-3"><Input type="tel" placeholder="081234567890" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )}/>
+            <div className="space-y-8">
+                <div className="bg-muted/30 p-6 rounded-xl border">
+                    <h3 className="font-bold text-lg mb-6 flex items-center gap-2 border-b pb-2">
+                        <User className="h-5 w-5 text-primary" /> Data Diri
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <FormField control={form.control} name="name" render={({ field }) => ( <FormItem><FormLabel>Nama Lengkap (Sesuai KTP)</FormLabel><FormControl><Input placeholder="Contoh: Budi Santoso" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                        <FormField control={form.control} name="phone" render={({ field }) => ( <FormItem><FormLabel>No. WhatsApp</FormLabel><FormControl><Input type="tel" placeholder="Contoh: 0852xxxx" {...field} /></FormControl><FormMessage /></FormItem> )}/>
+                        
+                        {previousCustomer === 'yes' && (
+                        <FormField control={form.control} name="previousInvoice" render={({ field }) => ( <FormItem className="md:col-span-2"><FormLabel>No. Invoice Lama (Opsional)</FormLabel><FormControl><Input placeholder="Untuk mempercepat proses verifikasi" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                        )}
 
-                {previousCustomer === 'yes' && (
-                  <FormField control={form.control} name="previousInvoice" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>No. Invoice Lama</FormLabel><FormControl className="md:col-span-3"><Input placeholder="Opsional, untuk proses lebih cepat" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
-                )}
-
-                {previousCustomer === 'no' && (
-                  <div className="space-y-6">
-                    <FormField control={form.control} name="email" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Email</FormLabel><FormControl className="md:col-span-3"><Input type="email" placeholder="email@anda.com" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
-                    <FormField control={form.control} name="ktp" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>No. KTP</FormLabel><FormControl className="md:col-span-3"><Input placeholder="16 digit nomor KTP" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
-                    <FormField control={form.control} name="currentDomicile" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Domisili Sekarang</FormLabel><FormControl className="md:col-span-3"><Input placeholder="cth: Cengkareng Timur" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
-                    <FormField control={form.control} name="workLocation" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Pekerjaan / Lokasi</FormLabel><FormControl className="md:col-span-3"><Input placeholder="cth: Karyawan Swasta / Kantor di Daan Mogot" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem> )} />
-                    <div className={itemGridStyles}>
-                      <FormLabel className={labelStyles}>Media Sosial (Opsional)</FormLabel>
-                      <div className="md:col-span-3 grid grid-cols-5 gap-2">
-                        <FormField control={form.control} name="socialMediaPlatform" render={({ field }) => ( <FormItem className="col-span-2"><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger className={inputStyles}><SelectValue placeholder="Platform" /></SelectTrigger></FormControl><SelectContent><SelectItem value="instagram"><div className="flex items-center gap-2"><Instagram className="h-4 w-4" /> Instagram</div></SelectItem><SelectItem value="tiktok"><div className="flex items-center gap-2"><Tiktok className="h-4 w-4" /> TikTok</div></SelectItem><SelectItem value="facebook"><div className="flex items-center gap-2"><Facebook className="h-4 w-4" /> Facebook</div></SelectItem></SelectContent></Select><FormMessage /></FormItem> )} />
-                        <FormField control={form.control} name="socialMediaUsername" render={({ field }) => ( <FormItem className="col-span-3"><FormControl><Input placeholder="Username" {...field} className={inputStyles} /></FormControl><FormMessage /></FormItem> )} />
-                      </div>
+                        {previousCustomer === 'no' && (
+                        <>
+                            <FormField control={form.control} name="email" render={({ field }) => ( <FormItem><FormLabel>Email</FormLabel><FormControl><Input type="email" placeholder="email@anda.com" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                            <FormField control={form.control} name="ktp" render={({ field }) => ( <FormItem><FormLabel>No. KTP</FormLabel><FormControl><Input placeholder="16 digit nomor KTP" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                            <FormField control={form.control} name="currentDomicile" render={({ field }) => ( <FormItem><FormLabel>Domisili Sekarang</FormLabel><FormControl><Input placeholder="Contoh: Tangerang / Jakarta Barat" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                            <FormField control={form.control} name="workLocation" render={({ field }) => ( <FormItem><FormLabel>Pekerjaan / Lokasi Kerja</FormLabel><FormControl><Input placeholder="Contoh: Karyawan / Cengkareng" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                            
+                            <FormItem className="md:col-span-2">
+                                <FormLabel>Media Sosial (Opsional)</FormLabel>
+                                <div className="grid grid-cols-5 gap-2">
+                                    <FormField control={form.control} name="socialMediaPlatform" render={({ field }) => ( <div className="col-span-2"><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Platform" /></SelectTrigger></FormControl><SelectContent><SelectItem value="instagram"><div className="flex items-center gap-2"><Instagram className="h-4 w-4" /> Instagram</div></SelectItem><SelectItem value="tiktok"><div className="flex items-center gap-2"><Tiktok className="h-4 w-4" /> TikTok</div></SelectItem><SelectItem value="facebook"><div className="flex items-center gap-2"><Facebook className="h-4 w-4" /> Facebook</div></SelectItem></SelectContent></Select></div> )} />
+                                    <FormField control={form.control} name="socialMediaUsername" render={({ field }) => ( <div className="col-span-3"><FormControl><Input placeholder="Username" {...field} /></FormControl></div> )} />
+                                </div>
+                                <FormMessage />
+                            </FormItem>
+                        </>
+                        )}
                     </div>
-                  </div>
-                )}
+                </div>
                 
-                <h3 className="font-semibold text-lg border-b pb-2 mb-6 pt-6">Detail Permintaan Sewa</h3>
-                <FormField control={form.control} name="desiredMotor" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Jenis Motor</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl className="md:col-span-3"><SelectTrigger className={cn(inputStyles, !field.value && "text-muted-foreground")}><SelectValue placeholder="Pilih jenis motor..." /></SelectTrigger></FormControl><SelectContent>{motorInventory.map((motor) => (<SelectItem key={motor.id} value={motor.name}>{motor.name}</SelectItem>))}</SelectContent></Select><FormMessage className={messageStyles} /></FormItem>)}/>
-                <FormField control={form.control} name="rentalStartDate" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Tgl. Mulai Sewa</FormLabel><Popover><PopoverTrigger asChild className="md:col-span-3"><FormControl><Button variant={'outline'} className={cn('w-full justify-start text-left font-normal',!field.value && 'text-muted-foreground',inputStyles)}><CalendarIcon className="mr-2 h-4 w-4" />{field.value ? (format(field.value, 'dd LLL, yyyy', { locale: id })) : (<span>Pilih tanggal mulai</span>)}</Button></FormControl></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={{ before: new Date() }} initialFocus /></PopoverContent></Popover><FormMessage className={messageStyles} /></FormItem>)}/>
-                <FormField control={form.control} name="rentalStartTime" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Jam Mulai</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl className="md:col-span-3"><SelectTrigger className={cn(inputStyles, !field.value && "text-muted-foreground")}><SelectValue placeholder="Pilih jam mulai" /></SelectTrigger></FormControl><SelectContent>{timeOptions.map((time) => (<SelectItem key={time} value={time}>{time}</SelectItem>))}</SelectContent></Select><FormMessage className={messageStyles} /></FormItem>)}/>
-                <FormField control={form.control} name="rentalEndDate" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Tgl. Selesai Sewa</FormLabel><Popover><PopoverTrigger asChild className="md:col-span-3"><FormControl><Button variant={'outline'} className={cn('w-full justify-start text-left font-normal',!field.value && 'text-muted-foreground',inputStyles)}><CalendarIcon className="mr-2 h-4 w-4" />{field.value ? (format(field.value, 'dd LLL, yyyy', { locale: id })) : (<span>Pilih tanggal selesai</span>)}</Button></FormControl></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={{ before: rentalStartDate || new Date() }} initialFocus /></PopoverContent></Popover><FormMessage className={messageStyles} /></FormItem>)}/>
-                <FormField control={form.control} name="rentalEndTime" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Jam Selesai</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl className="md:col-span-3"><SelectTrigger className={cn(inputStyles, !field.value && "text-muted-foreground")}><SelectValue placeholder="Pilih jam selesai" /></SelectTrigger></FormControl><SelectContent>{timeOptions.map((time) => (<SelectItem key={time} value={time}>{time}</SelectItem>))}</SelectContent></Select><FormMessage className={messageStyles} /></FormItem>)}/>
-                <FormField control={form.control} name="unitCount" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Jumlah Unit</FormLabel><FormControl className="md:col-span-3"><Input type="number" min="1" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
-                <FormField control={form.control} name="personCount" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Jumlah Orang</FormLabel><FormControl className="md:col-span-3"><Input type="number" min="1" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
-                <FormField control={form.control} name="pickupMethod" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Metode Pengambilan</FormLabel><FormControl className="md:col-span-3"><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-col space-y-1"><FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="branch" /></FormControl><FormLabel className="font-normal">Ambil di Cabang</FormLabel></FormItem><FormItem className="flex items-center space-x-3 space-y-0"><FormControl><RadioGroupItem value="delivery" /></FormControl><FormLabel className="font-normal">Antar ke Alamat</FormLabel></FormItem></RadioGroup></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
+                <div className="bg-muted/30 p-6 rounded-xl border">
+                    <h3 className="font-bold text-lg mb-6 flex items-center gap-2 border-b pb-2">
+                        <CalendarIcon className="h-5 w-5 text-primary" /> Detail Permintaan Sewa
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <FormField control={form.control} name="desiredMotor" render={({ field }) => ( <FormItem className="md:col-span-2"><FormLabel>Jenis Motor</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Pilih jenis motor yang ingin disewa..." /></SelectTrigger></FormControl><SelectContent>{motorInventory.map((motor) => (<SelectItem key={motor.id} value={motor.name}>{motor.name}</SelectItem>))}</SelectContent></Select><FormMessage /></FormItem>)}/>
+                        
+                        <div className="grid grid-cols-2 gap-4 md:col-span-2">
+                            <FormField control={form.control} name="rentalStartDate" render={({ field }) => ( <FormItem><FormLabel>Tgl. Mulai</FormLabel><Popover><PopoverTrigger asChild><FormControl><Button variant={'outline'} className={cn('w-full justify-start text-left font-normal', !field.value && 'text-muted-foreground')}><CalendarIcon className="mr-2 h-4 w-4" />{field.value ? format(field.value, 'dd MMM yyyy', { locale: id }) : 'Pilih tanggal'}</Button></FormControl></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={{ before: new Date() }} initialFocus /></PopoverContent></Popover><FormMessage /></FormItem>)}/>
+                            <FormField control={form.control} name="rentalStartTime" render={({ field }) => ( <FormItem><FormLabel>Jam Mulai</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Jam" /></SelectTrigger></FormControl><SelectContent>{timeOptions.map((time) => (<SelectItem key={time} value={time}>{time}</SelectItem>))}</SelectContent></Select><FormMessage /></FormItem>)}/>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 md:col-span-2">
+                            <FormField control={form.control} name="rentalEndDate" render={({ field }) => ( <FormItem><FormLabel>Tgl. Selesai</FormLabel><Popover><PopoverTrigger asChild><FormControl><Button variant={'outline'} className={cn('w-full justify-start text-left font-normal', !field.value && 'text-muted-foreground')}><CalendarIcon className="mr-2 h-4 w-4" />{field.value ? format(field.value, 'dd MMM yyyy', { locale: id }) : 'Pilih tanggal'}</Button></FormControl></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={{ before: rentalStartDate || new Date() }} initialFocus /></PopoverContent></Popover><FormMessage /></FormItem>)}/>
+                            <FormField control={form.control} name="rentalEndTime" render={({ field }) => ( <FormItem><FormLabel>Jam Selesai</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Jam" /></SelectTrigger></FormControl><SelectContent>{timeOptions.map((time) => (<SelectItem key={time} value={time}>{time}</SelectItem>))}</SelectContent></Select><FormMessage /></FormItem>)}/>
+                        </div>
+
+                        <FormField control={form.control} name="unitCount" render={({ field }) => ( <FormItem><FormLabel>Jumlah Unit</FormLabel><FormControl><Input type="number" min="1" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl><FormMessage /></FormItem>)}/>
+                        <FormField control={form.control} name="personCount" render={({ field }) => ( <FormItem><FormLabel>Jumlah Orang</FormLabel><FormControl><Input type="number" min="1" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl><FormMessage /></FormItem>)}/>
+                        
+                        <FormField control={form.control} name="pickupMethod" render={({ field }) => ( <FormItem className="md:col-span-2"><FormLabel>Metode Pengambilan</FormLabel><FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-row gap-6"><FormItem className="flex items-center space-x-2 space-y-0"><FormControl><RadioGroupItem value="branch" /></FormControl><FormLabel className="font-normal">Ambil di Garasi</FormLabel></FormItem><FormItem className="flex items-center space-x-2 space-y-0"><FormControl><RadioGroupItem value="delivery" /></FormControl><FormLabel className="font-normal">Antar ke Alamat</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)}/>
+                        
+                        {pickupMethod === 'delivery' && (
+                        <FormField control={form.control} name="deliveryAddress" render={({ field }) => ( <FormItem className="md:col-span-2"><FormLabel>Alamat Pengantaran</FormLabel><FormControl><Textarea placeholder="Alamat lengkap pengantaran unit..." {...field} /></FormControl><FormMessage /></FormItem>)}/>
+                        )}
+                        
+                        <FormField control={form.control} name="usagePurpose" render={({ field }) => ( <FormItem><FormLabel>Kebutuhan</FormLabel><FormControl><Input placeholder="Contoh: Wisata / Kerja" {...field} /></FormControl><FormMessage /></FormItem>)}/>
+                        <FormField control={form.control} name="destination" render={({ field }) => ( <FormItem><FormLabel>Tujuan Lokasi</FormLabel><FormControl><Input placeholder="Contoh: PIK / Jakarta Barat" {...field} /></FormControl><FormMessage /></FormItem>)}/>
+                    </div>
+                </div>
                 
-                {pickupMethod === 'delivery' && (
-                  <div className="overflow-hidden">
-                    <FormField control={form.control} name="deliveryAddress" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Alamat Pengantaran</FormLabel><FormControl className="md:col-span-3"><Textarea placeholder="Isi alamat lengkap untuk pengantaran unit" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
-                  </div>
-                )}
-                
-                <FormField control={form.control} name="usagePurpose" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Kebutuhan</FormLabel><FormControl className="md:col-span-3"><Input placeholder="cth: Wisata, Proyek, Kebutuhan Harian" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
-                <FormField control={form.control} name="destination" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Tujuan (Tempat)</FormLabel><FormControl className="md:col-span-3"><Textarea placeholder="cth: PIK, Puri Indah, kantor di Daan Mogot" {...field} className={inputStyles} /></FormControl><FormMessage className={messageStyles} /></FormItem>)}/>
-                
-                <h3 className="font-semibold text-lg border-b pb-2 mb-6 pt-6">Lainnya</h3>
-                <FormField control={form.control} name="sourceOfInformation" render={({ field }) => ( <FormItem className={itemGridStyles}><FormLabel className={labelStyles}>Tahu RMC dari?</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl className="md:col-span-3"><SelectTrigger className={cn(inputStyles, !field.value && "text-muted-foreground")}><SelectValue placeholder="Pilih sumber informasi..." /></SelectTrigger></FormControl><SelectContent>{sourceOptions.map((source) => (<SelectItem key={source} value={source}>{source}</SelectItem>))}</SelectContent></Select><FormMessage className={messageStyles} /></FormItem>)}/>
+                <div className="bg-muted/30 p-6 rounded-xl border">
+                    <FormField control={form.control} name="sourceOfInformation" render={({ field }) => ( <FormItem><FormLabel>Mengetahui RMC dari mana?</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Pilih sumber..." /></SelectTrigger></FormControl><SelectContent>{sourceOptions.map((source) => (<SelectItem key={source} value={source}>{source}</SelectItem>))}</SelectContent></Select><FormMessage /></FormItem>)}/>
+                </div>
             </div>
         )}
      </fieldset>
   );
 
   const Step3Content = () => {
-    const values = form.getValues();
+    const values = formData;
     const reviewItems = [
       { label: 'Status', value: values.previousCustomer === 'yes' ? 'Pelanggan Kembali' : 'Pelanggan Baru' },
       { label: 'Nama', value: values.name },
       { label: 'No. WhatsApp', value: values.phone },
-      ...(values.previousCustomer === 'no' ? [
-        { label: 'Email', value: values.email },
-        { label: 'Domisili', value: values.currentDomicile },
-        { label: 'Pekerjaan', value: values.workLocation },
-      ] : []),
       { label: 'Motor', value: values.desiredMotor },
-      { label: 'Mulai Sewa', value: values.rentalStartDate && `${format(values.rentalStartDate, 'dd MMM yyyy', { locale: id })} - ${values.rentalStartTime}` },
-      { label: 'Selesai Sewa', value: values.rentalEndDate && `${format(values.rentalEndDate, 'dd MMM yyyy', { locale: id })} - ${values.rentalEndTime}` },
-      { label: 'Pengambilan', value: values.pickupMethod === 'branch' ? 'Ambil di Cabang' : 'Antar ke Alamat' },
-      ...(values.pickupMethod === 'delivery' ? [{ label: 'Alamat Antar', value: values.deliveryAddress }] : []),
+      { label: 'Durasi', value: values.rentalStartDate && values.rentalEndDate ? `${differenceInDays(new Date(values.rentalEndDate), new Date(values.rentalStartDate)) + 1} Hari` : '' },
+      { label: 'Pengambilan', value: values.pickupMethod === 'branch' ? 'Ambil di Garasi' : 'Antar ke Alamat' },
     ];
 
     return (
       <div className="space-y-6">
-        <h3 className="font-semibold text-lg text-center">Mohon periksa kembali data Anda</h3>
-        <Card className="bg-background/50">
+        <h3 className="text-xl font-bold text-center">Tinjau Permintaan Anda</h3>
+        <Card className="bg-secondary/10 border-2">
           <CardContent className="p-6 space-y-4">
-            {reviewItems.map(item => item.value && (
-              <div key={item.label} className="flex justify-between items-start text-sm">
-                <span className="text-muted-foreground">{item.label}:</span>
-                <span className="font-semibold text-right break-words">{item.value}</span>
-              </div>
-            ))}
+            <div className="grid grid-cols-2 gap-y-4 text-sm">
+                {reviewItems.map(item => item.value && (
+                    <div key={item.label} className="contents">
+                        <span className="text-muted-foreground">{item.label}</span>
+                        <span className="font-bold text-right">{item.value}</span>
+                    </div>
+                ))}
+            </div>
+            
+            <div className="border-t pt-4 mt-4">
+                <div className="flex justify-between items-center mb-1">
+                    <span className="text-lg font-bold">Estimasi Biaya</span>
+                    <span className="text-xl font-black text-primary">Rp {estimatedPrice.toLocaleString('id-ID')}</span>
+                </div>
+                <p className="text-[10px] text-muted-foreground italic">
+                    *Estimasi ini belum termasuk biaya tambahan weekend/tanggal merah dan jasa antar-jemput. Harga final akan dikonfirmasi admin.
+                </p>
+            </div>
           </CardContent>
         </Card>
+        
+        <div className="bg-primary/5 p-4 rounded-lg border border-primary/20 flex gap-3">
+            <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+            <p className="text-xs text-muted-foreground leading-relaxed">
+                Harap siapkan fisik KTP dan salah satu identitas asli lainnya (ID Card Kerja/KTM/Tiket PP) sebagai jaminan saat pengambilan unit.
+            </p>
+        </div>
       </div>
     );
   };
@@ -319,24 +360,23 @@ export function OrderForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
         <div className="space-y-4">
-          <Progress value={((currentStep + 1) / (steps.length + 1)) * 100} className="w-full" />
-          <div className="flex justify-between">
+          <Progress value={((currentStep + 1) / steps.length) * 100} className="h-2" />
+          <div className="flex justify-between px-2">
             {steps.map((step, index) => (
               <div key={step.id} className="flex flex-col items-center">
                 <div className={cn(
-                  "w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all",
-                  currentStep === index ? "bg-primary border-primary text-primary-foreground" : "bg-muted border-border",
-                  currentStep > index && "bg-primary/50 border-primary/50 text-primary-foreground"
+                  "w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 font-bold",
+                  currentStep === index ? "bg-primary border-primary text-primary-foreground scale-110 shadow-lg" : "bg-muted border-border text-muted-foreground",
+                  currentStep > index && "bg-primary/20 border-primary text-primary"
                 )}>
-                  {currentStep > index ? <CheckCircle className="h-5 w-5" /> : step.id}
+                  {currentStep > index ? <CheckCircle className="h-6 w-6" /> : step.id}
                 </div>
-                <p className={cn(
-                  "text-xs mt-1 transition-colors",
-                  currentStep === index ? "text-primary font-semibold" : "text-muted-foreground",
-                   currentStep > index && "text-foreground"
-                )}>{step.name}</p>
+                <span className={cn(
+                  "text-[10px] mt-2 font-bold uppercase tracking-widest",
+                  currentStep >= index ? "text-foreground" : "text-muted-foreground"
+                )}>{step.name}</span>
               </div>
             ))}
           </div>
@@ -345,10 +385,11 @@ export function OrderForm() {
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -50 }}
+            exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
+            className="min-h-[300px]"
           >
             {currentStep === 0 && <Step1Content />}
             {currentStep === 1 && <Step2Content />}
@@ -356,22 +397,19 @@ export function OrderForm() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-8 pt-5 space-y-8">
+        <div className="space-y-6 pt-6 border-t">
              {currentStep === steps.length - 1 && (
                 <FormField
                 control={form.control}
                 name="disclaimerAgreed"
                 render={({ field }) => (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 bg-background/20">
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-xl border-2 p-4 bg-primary/5 hover:bg-primary/10 transition-colors">
                     <FormControl>
-                        <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                        />
+                        <Checkbox checked={field.value} onCheckedChange={field.onChange} className="h-5 w-5" />
                     </FormControl>
-                    <div className="space-y-1 leading-none">
-                        <FormLabel>
-                        Saya mengerti bahwa pengisian form ini adalah Permintaan Sewa, bukan konfirmasi booking final. Ketersediaan unit & harga akan dikonfirmasi admin.
+                    <div className="space-y-1">
+                        <FormLabel className="text-sm font-medium leading-relaxed cursor-pointer">
+                            Saya mengerti bahwa pengisian form ini adalah <strong>Permintaan Sewa</strong>. Ketersediaan unit dan harga final akan dikonfirmasi admin melalui WhatsApp.
                         </FormLabel>
                         <FormMessage />
                     </div>
@@ -379,33 +417,38 @@ export function OrderForm() {
                 )}
                 />
             )}
-            <div className="flex gap-4 justify-center">
+            
+            <div className="flex flex-col-reverse sm:flex-row gap-3 justify-center">
               {currentStep > 0 && (
-                <Button type="button" onClick={prev} variant="outline" disabled={isLoading}>
+                <Button type="button" onClick={prev} variant="outline" disabled={isLoading} className="w-full sm:w-auto px-10">
                   <ArrowLeft className="mr-2 h-4 w-4" /> Kembali
                 </Button>
               )}
 
               {currentStep < steps.length - 1 && (
-                 <Button type="button" onClick={next} disabled={isLoading}>
+                 <Button type="button" onClick={next} disabled={isLoading} className="w-full sm:w-auto px-10">
                    Lanjut <ArrowRight className="ml-2 h-4 w-4" />
                  </Button>
               )}
 
               {currentStep === steps.length - 1 && (
-                <Button type="submit" disabled={isLoading || !form.watch('disclaimerAgreed')} size="lg" className="shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300">
+                <Button 
+                    type="submit" 
+                    disabled={isLoading || !formData.disclaimerAgreed} 
+                    size="lg" 
+                    className="w-full sm:w-auto px-12 shadow-xl shadow-primary/20 hover:scale-105 transition-all"
+                >
                     {isLoading ? (
-                    <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Memproses...</>
+                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Mengirim...</>
                     ) : (
-                    <><Send className="mr-2 h-4 w-4" /> Ajukan Permintaan Sewa</>
+                    <><Send className="mr-2 h-5 w-5" /> Ajukan Sewa Sekarang</>
                     )}
                 </Button>
               )}
             </div>
         </div>
 
-        <FormField control={form.control} name="honeypot" render={({ field }) => (<FormItem className="hidden"><FormControl><Input {...field} tabIndex={-1} autoComplete="off" /></FormControl></FormItem>)}/>
-        
+        <FormField control={form.control} name="honeypot" render={({ field }) => (<FormItem className="hidden"><FormControl><Input {...field} tabIndex={-1} /></FormControl></FormItem>)}/>
       </form>
     </Form>
   );
