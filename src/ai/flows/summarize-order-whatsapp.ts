@@ -19,6 +19,9 @@ const SummarizeOrderForWhatsAppInputSchema = z.object({
   ktp: z.string().optional().describe('The KTP number of the customer.'),
   currentDomicile: z.string().optional().describe('The current domicile of the customer.'),
   workLocation: z.string().optional().describe('The work location of the customer.'),
+  previousInvoice: z.string().optional().describe('Previous invoice number for returning customers.'),
+  socialMediaPlatform: z.string().optional().describe('Social media platform name.'),
+  socialMediaUsername: z.string().optional().describe('Social media username.'),
   desiredMotor: z.string().describe('The desired motorcycle.'),
   rentalStartDate: z.string().describe('The rental start date.'),
   rentalStartTime: z.string().describe('The rental start time.'),
@@ -61,10 +64,12 @@ Saya ingin mengajukan permintaan sewa motor melalui website:
 *Status:* {{{customerStatusLabel}}}
 *Nama:* {{{name}}}
 *WhatsApp:* {{{phone}}}
+{{#if previousInvoice}}*Invoice Lama:* {{{previousInvoice}}}{{/if}}
 {{#if email}}*Email:* {{{email}}}{{/if}}
 {{#if ktp}}*KTP:* {{{ktp}}}{{/if}}
 {{#if currentDomicile}}*Domisili:* {{{currentDomicile}}}{{/if}}
 {{#if workLocation}}*Pekerjaan:* {{{workLocation}}}{{/if}}
+{{#if socialMediaUsername}}*Sosmed:* {{{socialMediaPlatform}}} (@{{{socialMediaUsername}}}){{/if}}
 
 *Unit Motor:* {{{desiredMotor}}}
 *Jumlah:* {{{unitCount}}} Unit ({{{personCount}}} Orang)
