@@ -91,7 +91,7 @@ export function Header() {
             </Link>
           </Button>
           <Button asChild variant="ghost" size="icon" className="hidden text-primary md:inline-flex hover:bg-primary/20">
-            <Link href="https://www.tiktok.com/@nethen.rental" target="_blank" rel="noopener noreferrer" aria-label="Tiktok">
+            <Link href="https://www.tiktok.com/@rentalmotorcengkareng" target="_blank" rel="noopener noreferrer" aria-label="Tiktok">
               <Tiktok className="h-5 w-5" />
             </Link>
           </Button>
@@ -135,7 +135,7 @@ export function Header() {
                 <Instagram className="h-5 w-5" /> Instagram
             </Link>
             <Link
-                href="https://www.tiktok.com/@nethen.rental"
+                href="https://www.tiktok.com/@rentalmotorcengkareng"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-lg font-medium text-foreground transition-colors hover:text-primary flex items-center gap-2"
