@@ -8,6 +8,7 @@ import { Footer } from "@/components/footer";
 import { FloatingActionButton } from '@/components/floating-action-button';
 import { cn } from '@/lib/utils';
 import Script from 'next/script';
+import { getSiteSettings } from '@/lib/settings';
 
 const siteUrl = 'https://rentamotorcengkareng.com';
 
@@ -132,11 +133,13 @@ const jsonLd = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getSiteSettings();
+
   return (
     <html lang="id" data-scroll-behavior="smooth">
       <head>
@@ -152,7 +155,7 @@ export default function RootLayout({
         fontHeadline.variable,
         fontBody.variable
         )}>
-        <GoogleAnalytics gaId="AW-17928051440" />
+        <GoogleAnalytics gaId={settings.googleTagId} />
         <Header />
         <main className="flex-1 pt-20 md:pt-24">{children}</main>
         <Footer />
