@@ -5,7 +5,7 @@ export interface SiteSettings {
 }
 
 const DEFAULT_SETTINGS: SiteSettings = {
-  googleTagId: 'AW-17928051440',
+  googleTagId: 'GTM-MTS7J38X',
 };
 
 export async function getSiteSettings(): Promise<SiteSettings> {

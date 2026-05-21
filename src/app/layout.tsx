@@ -1,4 +1,4 @@
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import type {Metadata} from 'next';
 import { Montserrat, Roboto } from 'next/font/google';
 import './globals.css';
@@ -139,6 +139,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const settings = await getSiteSettings();
+  const isGTM = settings.googleTagId.startsWith('GTM-');
 
   return (
     <html lang="id" data-scroll-behavior="smooth">
@@ -155,7 +156,11 @@ export default async function RootLayout({
         fontHeadline.variable,
         fontBody.variable
         )}>
-        <GoogleAnalytics gaId={settings.googleTagId} />
+        {isGTM ? (
+          <GoogleTagManager gtmId={settings.googleTagId} />
+        ) : (
+          <GoogleAnalytics gaId={settings.googleTagId} />
+        )}
         <Header />
         <main className="flex-1 pt-20 md:pt-24">{children}</main>
         <Footer />
