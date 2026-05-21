@@ -1,10 +1,9 @@
 import * as admin from 'firebase-admin';
 
 /**
- * Menginisialisasi Firebase Admin SDK.
+ * Menginisialisasi Firebase Admin SDK secara aman.
  * Mencoba memuat kredensial dari variabel lingkungan FIREBASE_ADMIN_CONFIG.
- * Jika tidak ada, mencoba menggunakan Application Default Credentials (ADC)
- * yang merupakan standar di lingkungan Google Cloud/Firebase App Hosting.
+ * Jika tidak ada, mencoba menggunakan Application Default Credentials (ADC).
  */
 if (!admin.apps.length) {
   try {
@@ -15,17 +14,30 @@ if (!admin.apps.length) {
       admin.initializeApp({
         credential: admin.credential.cert(serviceAccount),
       });
-      console.log('Firebase Admin SDK initialized with Service Account.');
     } else {
       // Mencoba inisialisasi default (ADC) - Berguna untuk App Hosting
-      admin.initializeApp();
-      console.log('Firebase Admin SDK initialized with Default Credentials.');
+      // Gunakan try-catch ekstra di sini karena initializeApp() bisa melempar error di lingkungan tertentu
+      try {
+        admin.initializeApp();
+      } catch (e) {
+        console.warn('Firebase Admin default initialization failed. Firestore operations may fail.');
+      }
     }
   } catch (error) {
-    console.error('Firebase Admin SDK initialization error:', error);
+    console.error('Firebase Admin SDK setup error:', error);
   }
 }
 
-// Ekspor db dan auth dengan pengecekan apakah inisialisasi berhasil.
-export const db = admin.apps.length ? admin.firestore() : null;
+// Inisialisasi db dengan aman. Jika firestore() dipanggil dan gagal (misal: plugin metadata error), 
+// kita tangkap agar tidak menyebabkan crash fatal saat modul dimuat.
+let firestoreDb: admin.firestore.Firestore | null = null;
+try {
+  if (admin.apps.length > 0) {
+    firestoreDb = admin.firestore();
+  }
+} catch (e) {
+  console.warn('Firestore service initialization failed.');
+}
+
+export const db = firestoreDb;
 export const auth = admin.apps.length ? admin.auth() : null;
