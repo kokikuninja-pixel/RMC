@@ -5,7 +5,7 @@ export interface SiteSettings {
 }
 
 const DEFAULT_SETTINGS: SiteSettings = {
-  googleTagId: 'GTM-MTS7J38X',
+  googleTagId: 'AW-17928051440',
 };
 
 /**
