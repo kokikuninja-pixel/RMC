@@ -3,7 +3,7 @@ import type { BrandConfig } from './types';
 /**
  * RMC — Rental Motor Cengkareng
  * Cloned from RMB template. Layout/IA must stay identical to RMB.
- * Identity from previous RMC site (rentamotorcengkareng.com).
+ * Identity from previous RMC site (rentalmotorbandarasoetta.com).
  */
 export const rmcBrand: BrandConfig = {
   id: 'rmc',
@@ -13,7 +13,7 @@ export const rmcBrand: BrandConfig = {
   tagline: 'Your Freedom to Explore Starts Here.',
   description:
     'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Bandara Soekarno-Hatta. Kami juga menyediakan layanan hotel transit.',
-  siteUrl: 'https://rentamotorcengkareng.com',
+  siteUrl: 'https://rentalmotorbandarasoetta.com',
   whatsappNumber: '6285280745696',
   // Owner: buat GTM container lalu pindahkan Google Ads (AW-17928051440) ke dalam GTM.
   gtmId: '',
