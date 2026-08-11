@@ -39,7 +39,15 @@ next-env.d.ts
 
 .genkit/*
 .env*
+!.env.example
 
 # firebase
 firebase-debug.log
 firestore-debug.log
+# local tooling
+.vscode/
+.agents/
+.idx/
+
+
+_rmc_backup/

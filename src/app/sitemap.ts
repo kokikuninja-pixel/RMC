@@ -1,40 +1,44 @@
+
 import { MetadataRoute } from 'next';
 import { motorInventory } from '@/lib/data';
-
-const siteUrl = 'https://rentamotorcengkareng.com';
+import { getBrand, getSiteUrl } from '@/brands';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const motorUrls = motorInventory.map(motor => ({
+  const siteUrl = getSiteUrl().replace(/\/$/, '');
+  const brand = getBrand();
+
+  const motorUrls = motorInventory.map((motor) => ({
     url: `${siteUrl}/armada/${motor.id}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
 
+  const seoPages = brand.seoLocations.map((page) => ({
+    url: `${siteUrl}${page.href}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
   const staticUrls = [
     {
       url: siteUrl,
       lastModified: new Date(),
-      changeFrequency: 'yearly' as const,
+      changeFrequency: 'daily' as const,
       priority: 1,
-    },
-    {
-      url: `${siteUrl}/booking`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
     },
     {
       url: `${siteUrl}/armada`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
     {
       url: `${siteUrl}/harga`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
-      priority: 0.7,
+      priority: 0.8,
     },
     {
       url: `${siteUrl}/galeri`,
@@ -45,8 +49,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${siteUrl}/tentang-kami`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'yearly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${siteUrl}/lokasi`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly' as const,
       priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/faq`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     },
     {
       url: `${siteUrl}/snk`,
@@ -56,5 +72,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...staticUrls, ...motorUrls];
+  return [...staticUrls, ...motorUrls, ...seoPages];
 }

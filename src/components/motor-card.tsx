@@ -34,7 +34,7 @@ export function MotorCard({ motor }: MotorCardProps) {
               src={motor.cardImage.imageUrl}
               alt={motor.name}
               fill
-              className="object-contain drop-shadow-[0_10px_10px_rgba(255,255,255,0.05)]"
+              className="object-contain drop-shadow-[0_10px_10px_rgba(0,0,0,0.2)]"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               data-ai-hint={motor.cardImage.imageHint}
             />
@@ -55,8 +55,12 @@ export function MotorCard({ motor }: MotorCardProps) {
             </div>
             {motor.specialLabel && (
               <Badge
-                variant="secondary"
-                className="w-fit font-semibold text-xs mt-1"
+                variant="outline"
+                className={cn("w-fit font-semibold text-xs mt-1", {
+                  "bg-blue-500/20 text-blue-500 border-blue-500/30": motor.specialLabel === "Bagasi Luas",
+                  "bg-green-500/20 text-green-500 border-green-500/30": motor.specialLabel === "Paling Irit",
+                  "bg-purple-500/20 text-purple-500 border-purple-500/30": motor.specialLabel === "Eco Friendly",
+                })}
               >
                 {motor.specialLabel === "Bagasi Luas" && "👜 Bagasi Luas"}
                 {motor.specialLabel === "Paling Irit" && "⛽ Paling Irit"}
@@ -84,7 +88,7 @@ export function MotorCard({ motor }: MotorCardProps) {
                     </Link>
                 </Button>
                 <Button asChild>
-                    <Link href={`/booking?motor=${encodeURIComponent(motor.name)}`}>
+                    <Link href={`/?motor=${encodeURIComponent(motor.name)}#pesan`}>
                         Sewa
                     </Link>
                 </Button>

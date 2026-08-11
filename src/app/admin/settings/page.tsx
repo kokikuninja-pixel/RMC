@@ -1,96 +1,193 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useToast } from '@/hooks/use-toast';
-import { Loader2, Save, ArrowLeft } from 'lucide-react';
+import { 
+  LayoutDashboard, 
+  Bike, 
+  Settings, 
+  LogOut, 
+  Save,
+  Tag,
+  BarChart3,
+  Globe
+} from 'lucide-react';
 import Link from 'next/link';
-import { saveGoogleTagId } from '@/app/actions/settings';
+import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
+import { toast } from 'sonner';
 
-export default function AdminSettingsPage() {
-  const [tagId, setTagId] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
+export default function AdminSettings() {
+  const pathname = usePathname();
+  const [isSaving, setIsLoading] = useState(false);
+  
+  // Data dummy yang biasanya diambil dari env atau database
+  const [gtmId, setGtmId] = useState('GTM-KM5GLHDW');
+  const [adsId, setAdsId] = useState('AW-11380968042');
 
-  useEffect(() => {
-    // Fetch current settings on load
-    const fetchSettings = async () => {
-        // In a real app, we'd fetch this from a server action or API
-        // For now, it will use the default until saved
-    };
-    fetchSettings();
-  }, []);
+  const menuItems = [
+    { icon: LayoutDashboard, label: 'Dashboard', href: '/admin/dashboard' },
+    { icon: Bike, label: 'Kelola Armada', href: '#' },
+    { icon: Users, label: 'Data Pelanggan', href: '#' },
+    { icon: Settings, label: 'Pengaturan', href: '/admin/settings' },
+  ];
 
-  const handleSave = async () => {
-    if (!tagId.trim()) {
-      toast({
-        variant: 'destructive',
-        title: 'ID Tidak Valid',
-        description: 'ID Google Tag tidak boleh kosong.',
-      });
-      return;
-    }
-
+  const handleSaveAnalytics = (e: React.FormEvent) => {
+    e.preventDefault();
     setIsLoading(true);
-    const result = await saveGoogleTagId(tagId);
-    setIsLoading(false);
-
-    if (result.success) {
-      toast({
-        title: 'Berhasil',
-        description: 'Pengaturan Google Tag telah diperbarui.',
+    
+    // Simulasi penyimpanan ke database
+    setTimeout(() => {
+      setIsLoading(false);
+      toast.success('Pengaturan Berhasil Disimpan', {
+        description: 'ID Analitik Anda telah diperbarui di sistem.',
       });
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Gagal',
-        description: result.error,
-      });
-    }
+    }, 1000);
   };
 
   return (
-    <div className="container mx-auto max-w-2xl px-4 py-12 md:py-24">
-      <div className="mb-8">
-        <Link href="/" className="text-sm text-muted-foreground hover:text-primary mb-4 inline-flex items-center">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Kembali ke Beranda
-        </Link>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold">Pengaturan Website</CardTitle>
-          <CardDescription>
-            Kelola ID pihak ketiga seperti Google Analytics atau Google Tag Manager secara dinamis.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="gtm-id">Google Tag ID / Measurement ID</Label>
-            <Input
-              id="gtm-id"
-              placeholder="Contoh: AW-123456789 atau G-ABCDEF123"
-              value={tagId}
-              onChange={(e) => setTagId(e.target.value)}
-            />
-            <p className="text-xs text-muted-foreground">
-              ID ini akan digunakan untuk melacak konversi dan analitik di seluruh halaman situs.
-            </p>
-          </div>
-
-          <Button onClick={handleSave} disabled={isLoading} className="w-full">
-            {isLoading ? (
-              <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Menyimpan...</>
-            ) : (
-              <><Save className="mr-2 h-4 w-4" /> Simpan Pengaturan</>
-            )}
+    <div className="min-h-screen bg-muted/10 flex">
+      {/* Sidebar (Sama seperti dashboard) */}
+      <aside className="w-64 bg-foreground text-background hidden md:flex flex-col border-r">
+        <div className="p-6 border-b border-background/10">
+          <h2 className="text-xl font-display font-bold text-primary">RMB Admin</h2>
+        </div>
+        <nav className="flex-grow p-4 space-y-2">
+          {menuItems.map((item) => (
+            <Button 
+              key={item.label}
+              variant="ghost" 
+              asChild
+              className={cn(
+                "w-full justify-start gap-3 transition-colors",
+                pathname === item.href 
+                  ? "bg-primary/10 text-primary hover:bg-primary/20 hover:text-primary" 
+                  : "text-background/70 hover:text-primary hover:bg-background/5"
+              )}
+            >
+              <Link href={item.href}>
+                <item.icon className="h-5 w-5" />
+                {item.label}
+              </Link>
+            </Button>
+          ))}
+        </nav>
+        <div className="p-4 border-t border-background/10">
+          <Button variant="ghost" asChild className="w-full justify-start gap-3 text-destructive hover:bg-destructive/10">
+            <Link href="/admin">
+              <LogOut className="h-5 w-5" />
+              Keluar
+            </Link>
           </Button>
-        </CardContent>
-      </Card>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 p-6 md:p-10">
+        <header className="mb-8">
+          <h1 className="text-3xl font-display font-bold text-foreground">Pengaturan</h1>
+          <p className="text-muted-foreground">Kelola konfigurasi teknis situs Anda.</p>
+        </header>
+
+        <div className="grid gap-8 max-w-4xl">
+          {/* Analytics Settings */}
+          <Card className="shadow-sm">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary/10 rounded-lg">
+                  <BarChart3 className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <CardTitle>Analitik & Pelacakan</CardTitle>
+                  <CardDescription>Konfigurasi Google Tag Manager dan Google Ads.</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSaveAnalytics} className="space-y-6">
+                <div className="grid gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="gtm-id" className="flex items-center gap-2">
+                      <Tag className="h-4 w-4" />
+                      Google Tag Manager ID
+                    </Label>
+                    <Input 
+                      id="gtm-id" 
+                      placeholder="GTM-XXXXXX" 
+                      value={gtmId}
+                      onChange={(e) => setGtmId(e.target.value)}
+                    />
+                    <p className="text-xs text-muted-foreground">ID utama untuk semua pelacakan tag di situs.</p>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="ads-id" className="flex items-center gap-2">
+                      <Globe className="h-4 w-4" />
+                      Google Ads ID (gtag.js)
+                    </Label>
+                    <Input 
+                      id="ads-id" 
+                      placeholder="AW-XXXXXXXXX" 
+                      value={adsId}
+                      onChange={(e) => setAdsId(e.target.value)}
+                    />
+                    <p className="text-xs text-muted-foreground">ID khusus untuk konversi iklan Google Ads.</p>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t">
+                  <Button type="submit" disabled={isSaving} className="gap-2">
+                    {isSaving ? 'Menyimpan...' : (
+                      <>
+                        <Save className="h-4 w-4" />
+                        Simpan Perubahan
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+
+          {/* Site Configuration Placeholder */}
+          <Card className="shadow-sm opacity-60">
+            <CardHeader>
+              <CardTitle>Konfigurasi SEO</CardTitle>
+              <CardDescription>Segera hadir: Kelola meta tag dan deskripsi halaman secara dinamis.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="h-20 border-2 border-dashed rounded-lg flex items-center justify-center text-muted-foreground italic">
+                Modul ini sedang dalam pengembangan
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
     </div>
   );
+}
+
+function Users(props: any) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  )
 }

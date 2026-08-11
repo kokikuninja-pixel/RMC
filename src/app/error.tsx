@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Button } from '@/components/ui/card';
 import Link from 'next/link';
 import { RotateCcw, Home } from 'lucide-react';
 

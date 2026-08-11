@@ -1,81 +1,104 @@
 import { z } from "zod";
 
-export const rentalFormSchema = z.object({
-  // Meta
-  disclaimerAgreed: z.literal(true, {
-    errorMap: () => ({ message: "Anda harus menyetujui pernyataan ini untuk melanjutkan." }),
+const phoneRegex = new RegExp(
+  /^(\+)\d{10,15}$/
+);
+
+// Base schema for shared fields
+const baseSchema = z.object({
+  name: z.string().min(2, { message: "Nama lengkap sesuai KTP harus diisi." }),
+  phone: z.string().regex(phoneRegex, 'Format nomor WhatsApp tidak valid. Harus diawali dengan kode negara.'),
+  desiredMotor: z.string({ required_error: "Silakan pilih motor yang diinginkan." }),
+  rentalStartDate: z.date({ required_error: "Tanggal mulai sewa harus diisi." }),
+  rentalStartTime: z.string({ required_error: "Jam mulai sewa harus diisi." }),
+  rentalEndDate: z.date({ required_error: "Tanggal selesai sewa harus diisi." }),
+  rentalEndTime: z.string({ required_error: "Jam selesai sewa harus diisi." }),
+  unitCount: z.coerce.number().min(1, { message: "Jumlah unit minimal 1." }),
+  personCount: z.coerce.number().min(1, { message: "Jumlah orang minimal 1." }),
+  pickupMethod: z.enum(['garage', 'delivery'], { required_error: "Metode pengambilan harus dipilih." }),
+  usagePurpose: z.string().min(3, { message: "Kebutuhan pemakaian harus diisi." }),
+  destination: z.string().min(3, { message: "Tujuan (tempat) harus diisi." }),
+  sourceOfInformation: z.string({ required_error: "Sumber informasi harus dipilih." }),
+  disclaimerAgreed: z.literal<boolean>(true, {
+    errorMap: () => ({ message: "Anda harus menyetujui pernyataan ini." }),
   }),
   honeypot: z.string().optional(),
+});
 
-  // Step 1: Renter Status
-  previousCustomer: z.enum(['yes', 'no'], {
-    required_error: "Pilih status penyewa untuk melanjutkan.",
-  }),
-
-  // Customer Data (shared and conditional)
-  name: z.string().min(2, { message: "Nama lengkap harus diisi (minimal 2 karakter)." }),
-  phone: z.string().min(10, { message: "Nomor WhatsApp tidak valid." }).regex(/^(\+62|0)8[1-9][0-9]{7,10}$/, { message: "Gunakan format 08xx atau +628xx." }),
-  previousInvoice: z.string().optional(),
-  
-  // New customer only fields
-  email: z.string().email({ message: "Format email tidak valid." }).optional(),
-  ktp: z.string().length(16, { message: "Nomor KTP harus 16 digit." }).optional(),
-  currentDomicile: z.string().min(3, { message: "Domisili sekarang harus diisi." }).optional(),
-  workLocation: z.string().min(3, { message: "Pekerjaan/lokasi kerja harus diisi." }).optional(),
-  
-  socialMediaPlatform: z.enum(['instagram', 'tiktok', 'facebook']).optional(),
+// Schema for new customers
+const newCustomerSchema = baseSchema.extend({
+  previousCustomer: z.literal('no'),
+  email: z.string({ required_error: "Email harus diisi." }).email({ message: "Format email tidak valid." }),
+  ktpCity: z.string({ required_error: "Kota asal sesuai KTP harus diisi." }),
+  currentDomicile: z.string({ required_error: "Kota domisili sekarang harus diisi." }),
+  occupation: z.string().min(3, { message: "Pekerjaan harus diisi (min. 3 karakter)." }),
+  workLocation: z.string({ required_error: "Lokasi kerja (kota) harus diisi." }),
+  bandungStayDuration: z.string().optional(),
+  socialMediaPlatform: z.string().optional(),
   socialMediaUsername: z.string().optional(),
-  sourceOfInformation: z.string({ required_error: "Sumber informasi harus dipilih." }),
+  previousInvoice: z.string().optional(), // Not for new customers
+});
 
-
-  // Rental Details
-  desiredMotor: z.string({ required_error: "Silakan pilih jenis motor." }),
-  rentalStartDate: z.coerce.date({ required_error: "Tanggal mulai sewa harus diisi." }),
-  rentalStartTime: z.string({ required_error: "Jam mulai sewa harus diisi." }),
-  rentalEndDate: z.coerce.date({ required_error: "Tanggal selesai sewa harus diisi." }),
-  rentalEndTime: z.string({ required_error: "Jam selesai sewa harus diisi." }),
-  unitCount: z.coerce.number().min(1, "Jumlah unit minimal 1."),
-  personCount: z.coerce.number().min(1, "Jumlah orang minimal 1."),
-  
-  pickupMethod: z.enum(['branch', 'delivery'], {
-    required_error: "Pilih metode pengambilan.",
-  }),
-  deliveryAddress: z.string().optional(),
-  
-  usagePurpose: z.string().min(3, { message: "Kebutuhan pemakaian harus diisi." }),
-  destination: z.string().min(5, { message: "Tujuan (tempat) harus diisi, minimal 5 karakter." }),
-
-}).superRefine((data, ctx) => {
-  if (data.previousCustomer === 'no') {
-    if (!data.email) ctx.addIssue({ code: 'custom', message: 'Email harus diisi.', path: ['email'] });
-    if (!data.ktp) ctx.addIssue({ code: 'custom', message: 'Nomor KTP harus diisi.', path: ['ktp'] });
-    if (!data.currentDomicile) ctx.addIssue({ code: 'custom', message: 'Domisili harus diisi.', path: ['currentDomicile'] });
-    if (!data.workLocation) ctx.addIssue({ code: 'custom', message: 'Pekerjaan/lokasi kerja harus diisi.', path: ['workLocation'] });
-  }
-
-  if (data.pickupMethod === 'delivery' && (!data.deliveryAddress || data.deliveryAddress.length < 10)) {
-    ctx.addIssue({
-      code: 'custom',
-      message: 'Alamat pengantaran lengkap harus diisi (minimal 10 karakter).',
-      path: ['deliveryAddress'],
-    });
-  }
-  
-  if (data.rentalStartDate && data.rentalEndDate && data.rentalEndDate < data.rentalStartDate) {
-    ctx.addIssue({
-      message: 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
-      path: ['rentalEndDate'],
-    });
-  }
-
-  if (data.socialMediaPlatform && (!data.socialMediaUsername || data.socialMediaUsername.trim() === '')) {
-    ctx.addIssue({
-      code: 'custom',
-      message: 'Username media sosial harus diisi jika platform dipilih.',
-      path: ['socialMediaUsername'],
-    });
-  }
+// Schema for returning customers
+const returningCustomerSchema = baseSchema.extend({
+  previousCustomer: z.literal('yes'),
+  previousInvoice: z.string().optional(),
+  // For returning customers, these are not needed
+  email: z.string().email().optional(),
+  ktpCity: z.string().optional(),
+  currentDomicile: z.string().optional(),
+  occupation: z.string().optional(),
+  workLocation: z.string().optional(),
+  bandungStayDuration: z.string().optional(),
+  socialMediaPlatform: z.string().optional(),
+  socialMediaUsername: z.string().optional(),
 });
 
 
-export type RentalFormValues = z.infer<typeof rentalFormSchema>;
+// Discriminated union of the two schemas
+const customerSchema = z.discriminatedUnion("previousCustomer", [
+  newCustomerSchema,
+  returningCustomerSchema,
+]);
+
+// Final schema with refinements for conditional logic
+export const rentalFormSchema = customerSchema.refine(data => {
+    if (data.rentalStartDate && data.rentalEndDate) {
+        return data.rentalEndDate >= data.rentalStartDate;
+    }
+    return true;
+}, {
+  message: "Tanggal selesai tidak boleh sebelum tanggal mulai.",
+  path: ["rentalEndDate"],
+}).refine(data => {
+  if (data.pickupMethod === 'delivery') {
+    return !!data.deliveryAddress && data.deliveryAddress.length >= 10;
+  }
+  return true;
+}, {
+  message: "Alamat pengantaran wajib diisi (minimal 10 karakter) jika memilih metode antar.",
+  path: ["deliveryAddress"],
+}).refine(data => {
+  if (data.previousCustomer === 'no' && data.socialMediaPlatform && data.socialMediaPlatform !== 'none') {
+    return !!data.socialMediaUsername && data.socialMediaUsername.length > 2;
+  }
+  return true;
+}, {
+    message: "Username media sosial harus diisi.",
+    path: ["socialMediaUsername"],
+}).refine(data => {
+  if (data.previousCustomer === 'no' && (data.currentDomicile === 'Cengkareng' || data.currentDomicile === 'Tangerang' || data.workLocation === 'Cengkareng' || data.workLocation === 'Tangerang')) {
+    return !!data.bandungStayDuration && data.bandungStayDuration.length > 0;
+  }
+  return true;
+}, {
+  message: "Lama tinggal di Cengkareng/Tangerang harus diisi.",
+  path: ["bandungStayDuration"],
+});
+
+
+// We need to add the deliveryAddress to the base type.
+// We make all fields from both schemas optional and then merge to create a complete type.
+export type RentalFormValues = z.infer<typeof newCustomerSchema> & z.infer<typeof returningCustomerSchema> & {
+    deliveryAddress?: string;
+};

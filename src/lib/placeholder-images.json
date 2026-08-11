@@ -310,27 +310,27 @@
     {
       "id": "social-1",
       "platform": "Instagram",
-      "imageUrl": "/images/rmc.png",
+      "imageUrl": "/images/logo-rmb.png",
       "imageHint": "person scooter",
-      "postUrl": "https://www.instagram.com/rentalmotorcengkareng/",
-      "caption": "Lihat keseruan pelanggan kami di Instagram!",
+      "postUrl": "https://www.instagram.com/inforentalmotorbandung/",
+      "caption": "Follow @inforentalmotorbandung di Instagram!",
       "description": "Preview for Instagram post"
     },
     {
       "id": "social-2",
       "platform": "TikTok",
-      "imageUrl": "/images/rmc.png",
+      "imageUrl": "/images/logo-rmb.png",
       "imageHint": "friends laughing",
-      "postUrl": "https://www.tiktok.com/@rentalmotorcengka7",
+      "postUrl": "https://www.tiktok.com/@nethen.rental",
       "caption": "Video seru & tips jalan-jalan di TikTok kami.",
       "description": "Preview for TikTok post"
     },
     {
       "id": "social-3",
       "platform": "Instagram",
-      "imageUrl": "/images/rmc.png",
+      "imageUrl": "/images/logo-rmb.png",
       "imageHint": "customer smiling",
-      "postUrl": "https://www.instagram.com/rentalmotorcengkareng/",
+      "postUrl": "https://www.instagram.com/inforentalmotorbandung/",
       "caption": "Follow kami untuk promo terbaru!",
       "description": "Preview for Instagram post"
     }
