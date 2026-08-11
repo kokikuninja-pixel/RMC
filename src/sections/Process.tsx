@@ -13,21 +13,21 @@ const steps = [
     number: '02',
     title: 'Kirim Dokumen via WA',
     description:
-      'Siapkan foto E-KTP, SIM C, ID kerja/mahasiswa, tiket perjalanan, dan bukti inap. Kirim semua ke admin kami via WhatsApp.',
+      'Siapkan foto E-KTP, SIM C, dan dokumen pendukung (ID kerja/mahasiswa, tiket/boarding pass, atau bukti inap). Kirim ke admin RMC via WhatsApp.',
     icon: FileText,
   },
   {
     number: '03',
     title: 'Serah Terima & Jaminan',
     description:
-      'Saat unit diantar atau Anda ambil, serahkan 1 identitas asli (KTP/SIM A/STNK) sebagai jaminan selama masa sewa.',
+      'Unit diantar ke hotel/bandara atau Anda ambil di garasi. Serahkan 1 identitas asli (KTP/SIM A) sebagai jaminan selama masa sewa.',
     icon: ShieldCheck,
   },
   {
     number: '04',
     title: 'Nikmati Perjalanan Anda',
     description:
-      'Ambil kunci dan mulailah petualangan Anda di Cengkareng! Tim kami siap membantu jika Anda membutuhkan bantuan di jalan.',
+      'Ambil kunci dan jelajahi Cengkareng, Daan Mogot, hingga area Bandara Soetta dengan tenang. Tim RMC siap bantu jika ada kendala.',
     icon: Bike,
   },
 ]

@@ -11,7 +11,15 @@ export function FloatingActionButton() {
 
   useEffect(() => {
     const domainName = window.location.hostname;
-    const message = `Halo, saya menghubungi dari situs ${domainName}. Saya ingin bertanya tentang sewa motor.`;
+    const message = `Halo Admin RMC! 👋
+
+Saya ingin bertanya mengenai ketersediaan sewa motor (via ${domainName}).
+
+Nama: 
+Asal: 
+Kebutuhan / tanggal: 
+
+Mohon info unit & syaratnya ya. Terima kasih!`;
     setWhatsappUrl(getWhatsAppLink(message));
   }, []);
 

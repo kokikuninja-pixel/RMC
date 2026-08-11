@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 export const metadata: Metadata = {
   title: 'Galeri & Momen Pelanggan | RMC Rental Motor Cengkareng',
   description:
-    'Lihat momen keseruan pelanggan dan potret di balik layar tim RMC. Jadilah bagian dari cerita perjalanan kami di Bandung.',
+    'Lihat momen keseruan pelanggan dan potret di balik layar tim RMC. Jadilah bagian dari cerita perjalanan kami di Cengkareng.',
   alternates: {
     canonical: '/galeri',
   },
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 
 /** Local optimized assets only — avoids broken remote/missing gallery files. */
 const galleryItems = [
-  { src: '/images/hero1.webp', alt: 'Pengalaman sewa skuter di Bandung' },
-  { src: '/images/hero2.webp', alt: 'Armada skuter premium RMB' },
-  { src: '/images/hero4.webp', alt: 'Jelajah kota dengan motor matic' },
-  { src: '/images/yamaha-aerox.png', alt: 'Yamaha Aerox siap sewa' },
-  { src: '/images/Honda-Vario-150.png', alt: 'Honda Vario 150 siap sewa' },
-  { src: '/images/Honda-beat-new.png', alt: 'Honda Beat New siap sewa' },
+  { src: '/images/hero1.webp', alt: 'Pengalaman sewa motor di Cengkareng' },
+  { src: '/images/hero2.webp', alt: 'Armada skuter premium RMC' },
+  { src: '/images/hero4.webp', alt: 'Jelajah area Bandara Soetta dengan motor matic' },
+  { src: '/images/yamaha-aerox.png', alt: 'Yamaha Aerox siap sewa RMC' },
+  { src: '/images/Honda-Vario-150.png', alt: 'Honda Vario 150 siap sewa RMC' },
+  { src: '/images/Honda-beat-new.png', alt: 'Honda Beat New siap sewa RMC' },
 ];
 
 export default function GalleryPage() {

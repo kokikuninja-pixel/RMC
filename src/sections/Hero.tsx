@@ -60,7 +60,7 @@ export default function Hero() {
                 </span>
               </span>
               <span className="text-xs sm:text-sm text-muted-foreground truncate">
-                dari 2,000+ pengendara
+                Dekat Bandara Soetta
               </span>
             </div>
 
@@ -74,7 +74,7 @@ export default function Hero() {
                 }`}
                 style={{ transitionDelay: '200ms' }}
               >
-                Sewa Skuter
+                Sewa Motor
               </h1>
               <h1
                 className={`font-display font-bold text-[2.35rem] leading-[1.15] sm:text-6xl lg:text-7xl text-foreground transition-all duration-700 ${
@@ -84,9 +84,9 @@ export default function Hero() {
                 }`}
                 style={{ transitionDelay: '300ms' }}
               >
-                Matic{' '}
+                Dekat{' '}
                 <span className="text-primary relative inline-block">
-                  Mudah
+                  Soetta
                   <svg
                     className="absolute -bottom-1 sm:-bottom-2 left-0 w-full text-primary"
                     viewBox="0 0 200 12"
@@ -120,7 +120,7 @@ export default function Hero() {
               }`}
               style={{ transitionDelay: '500ms' }}
             >
-              Jelajahi Cengkareng & sekitar Bandara Soetta dengan bebas. Skuter premium, harga terjangkau, diantar ke pintu Anda.
+              RMC — rental motor Cengkareng paling praktis untuk penumpang bandara, wisata, dan kerja. Antar jemput, unit terawat, respon cepat via WhatsApp.
             </p>
 
             {/* Mobile price chip */}
@@ -216,7 +216,7 @@ export default function Hero() {
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-card-hover">
                 <Image
                   src="/images/hero1.webp"
-                  alt="Seseorang mengendarai skuter di area Cengkareng"
+                  alt="Seseorang mengendarai skuter di area Cengkareng dekat Bandara Soetta"
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 50vw"

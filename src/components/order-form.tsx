@@ -407,7 +407,7 @@ export function OrderForm() {
                       <FormItem><FormLabel>Kebutuhan Sewa</FormLabel><FormControl><Input placeholder="cth: Wisata, Proyek, Kebutuhan Harian" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
                    <FormField name="destination" control={form.control} render={({ field }) => (
-                      <FormItem><FormLabel>Tujuan Lokasi</FormLabel><FormControl><Input placeholder="cth: Lembang, Dago, Pusat Kota" {...field} /></FormControl><FormMessage /></FormItem>
+                      <FormItem><FormLabel>Tujuan Lokasi</FormLabel><FormControl><Input placeholder="cth: Bandara Soetta, Daan Mogot, hotel Cengkareng" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
                    <FormField name="sourceOfInformation" render={({ field }) => (
                     <FormItem><FormLabel>Tahu RMC dari mana?</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Pilih sumber informasi..." /></SelectTrigger></FormControl><SelectContent>{sourceOptions.map((opt) => (<SelectItem key={opt} value={opt}>{opt}</SelectItem>))}</SelectContent></Select><FormMessage /></FormItem>

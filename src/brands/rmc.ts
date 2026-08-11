@@ -10,9 +10,9 @@ export const rmcBrand: BrandConfig = {
   shortName: 'RMC',
   legalName: 'RMC - Rental Motor Cengkareng',
   city: 'Cengkareng',
-  tagline: 'Your Freedom to Explore Starts Here.',
+  tagline: 'Sewa motor dekat Bandara Soetta — cepat, aman, siap pakai.',
   description:
-    'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Bandara Soekarno-Hatta. Kami juga menyediakan layanan hotel transit.',
+    'Sewa motor di Cengkareng dekat Bandara Soekarno-Hatta. RMC siap antar-jemput, armada Vario Scoopy Aerox, syarat mudah, gratis helm & jas hujan. Tersedia juga hotel transit.',
   siteUrl: 'https://rentalmotorbandarasoetta.com',
   whatsappNumber: '6285280745696',
   gtmId: 'GTM-MTS7J38X',

@@ -59,18 +59,38 @@ export function Footer() {
           <div>
             <h4 className="font-semibold text-sm text-background/80 mb-2">Layanan Sewa Motor {brand.shortName}</h4>
             <p>
-              {brand.shortName} (Rental Motor {brand.city}) adalah penyedia jasa transportasi roda dua terbaik dengan layanan cepat mulai pukul 05.30 pagi. Kami berkomitmen memberikan pengalaman berkendara yang aman, nyaman, dan bebas hambatan bagi setiap pelanggan.
+              {brand.shortName} (Rental Motor {brand.city}) melayani sewa motor matic dekat Bandara Soekarno-Hatta.
+              Jam operasional 05:00–21:00, antar-jemput tersedia, plus opsi hotel transit. Armada terawat, syarat mudah,
+              gratis helm & jas hujan.
             </p>
           </div>
           <div>
             <h4 className="font-semibold text-sm text-background/80 mb-2">Area Layanan Kami</h4>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              {brand.seoLocations.map((area, index) => (
-                <React.Fragment key={area.name}>
-                  <Link href={area.href} className="hover:text-primary transition-colors">{area.name}</Link>
-                  {index < brand.seoLocations.length - 1 && <span>|</span>}
-                </React.Fragment>
-              ))}
+              {brand.seoLocations.length > 0 ? (
+                brand.seoLocations.map((area, index) => (
+                  <React.Fragment key={area.name}>
+                    <Link href={area.href} className="hover:text-primary transition-colors">{area.name}</Link>
+                    {index < brand.seoLocations.length - 1 && <span>|</span>}
+                  </React.Fragment>
+                ))
+              ) : (
+                <>
+                  <span>Bandara Soekarno-Hatta</span>
+                  <span>|</span>
+                  <span>Cengkareng</span>
+                  <span>|</span>
+                  <span>Daan Mogot</span>
+                  <span>|</span>
+                  <span>Kalideres</span>
+                  <span>|</span>
+                  <span>Puri Indah</span>
+                  <span>|</span>
+                  <span>Taman Palem</span>
+                  <span>|</span>
+                  <span>PIK</span>
+                </>
+              )}
             </div>
           </div>
         </div>

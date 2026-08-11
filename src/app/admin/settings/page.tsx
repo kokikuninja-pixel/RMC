@@ -53,7 +53,7 @@ export default function AdminSettings() {
       {/* Sidebar (Sama seperti dashboard) */}
       <aside className="w-64 bg-foreground text-background hidden md:flex flex-col border-r">
         <div className="p-6 border-b border-background/10">
-          <h2 className="text-xl font-display font-bold text-primary">RMB Admin</h2>
+          <h2 className="text-xl font-display font-bold text-primary">RMC Admin</h2>
         </div>
         <nav className="flex-grow p-4 space-y-2">
           {menuItems.map((item) => (

@@ -63,7 +63,7 @@ export default function Fleet() {
             }`}
             style={{ transitionDelay: '100ms' }}
           >
-            Pilih Kendaraan <span className="text-primary">Anda</span>
+            Pilih Motor <span className="text-primary">Favorit</span>
           </h2>
           <p
             className={`text-lg text-muted-foreground transition-all duration-700 ${
@@ -73,7 +73,7 @@ export default function Fleet() {
             }`}
             style={{ transitionDelay: '200ms' }}
           >
-            Dari motor lincah untuk perkotaan hingga yang tangguh untuk penjelajah, temukan skuter yang sempurna untuk perjalanan Anda.
+            Armada matic RMC siap pakai untuk bandara, kota, dan perjalanan harian di Cengkareng serta sekitarnya.
           </p>
         </div>
 

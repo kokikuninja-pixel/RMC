@@ -156,7 +156,7 @@ export default function About() {
               }`}
               style={{ transitionDelay: '200ms' }}
             >
-              Kami bukan sekadar jasa rental – kami adalah partner Anda dalam menjelajahi kota. Dengan pengalaman lebih dari 5 tahun, 50+ skuter premium, dan 10.000+ pelanggan puas, kami telah menyempurnakan seni rental skuter tanpa ribet.
+              Kami bukan sekadar rental motor — RMC adalah partner mobilitas Anda di Cengkareng. Lokasi strategis dekat Bandara Soekarno-Hatta, antar-jemput fleksibel, armada terawat, plus opsi hotel transit untuk perjalanan yang lebih nyaman.
             </p>
 
             {/* Stats Grid */}

@@ -23,7 +23,7 @@ export default function AdminLoginPage() {
     // Di masa depan ini bisa dihubungkan dengan Firebase Auth
     if (username === 'admin' && password === 'adminrmb2024') {
       toast.success('Login Berhasil', {
-        description: 'Selamat datang kembali, Admin RMB.',
+        description: 'Selamat datang kembali, Admin RMC.',
       });
       router.push('/admin/dashboard');
     } else {
@@ -41,7 +41,7 @@ export default function AdminLoginPage() {
           <div className="mx-auto bg-primary/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
             <Lock className="h-8 w-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl font-display font-bold">Admin RMB</CardTitle>
+          <CardTitle className="text-2xl font-display font-bold">Admin RMC</CardTitle>
           <CardDescription>Masuk untuk mengelola situs Anda</CardDescription>
         </CardHeader>
         <CardContent>

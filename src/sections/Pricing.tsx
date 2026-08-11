@@ -8,7 +8,7 @@ const plans = [
     name: 'Paket Harian',
     price: 60000,
     period: 'hari',
-    description: 'Sempurna untuk perjalanan singkat dan urusan cepat di dalam kota.',
+    description: 'Cocok untuk transit bandara, perjalanan singkat, atau urusan cepat di Cengkareng.',
     icon: Zap,
     features: [
       '2 Helm SNI',
@@ -23,7 +23,7 @@ const plans = [
     name: 'Paket Mingguan',
     price: 300000,
     period: 'minggu',
-    description: 'Harga lebih hemat untuk liburan atau kebutuhan selama seminggu penuh.',
+    description: 'Harga lebih hemat untuk liburan, dinas, atau tinggal beberapa hari dekat Soetta.',
     icon: Star,
     features: [
       '2 Helm SNI',
@@ -108,7 +108,7 @@ export default function Pricing() {
             }`}
             style={{ transitionDelay: '200ms' }}
           >
-            Tanpa biaya tersembunyi, tanpa kejutan. Hanya nilai terbaik untuk petualangan Anda di Cengkareng.
+            Tanpa biaya tersembunyi. Tarif jelas untuk sewa harian, mingguan, dan bulanan di area Cengkareng & Bandara Soetta.
           </p>
         </div>
 

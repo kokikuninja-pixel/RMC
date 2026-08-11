@@ -31,9 +31,14 @@ export const rentalFaqs: FaqItem[] = [
       'Tentu bisa. Reschedule atau perubahan jadwal bisa dilakukan maksimal 1 kali. Mohon informasikan kepada admin kami sesegera mungkin agar kami bisa menyesuaikan ketersediaan unit.',
   },
   {
-    question: 'Apakah bisa diantar ke lokasi saya?',
+    question: 'Apakah bisa diantar ke Bandara Soekarno-Hatta?',
     answer:
-      'Tentu! Kami menyediakan layanan antar-jemput ke hotel, stasiun, Bandara Soekarno-Hatta, atau alamat lain di area Cengkareng dan sekitarnya. Biaya pengantaran akan disesuaikan tergantung jarak lokasi Anda.',
+      'Bisa. RMC melayani antar-jemput ke Bandara Soekarno-Hatta, hotel, stasiun, dan alamat di Cengkareng serta sekitarnya (Daan Mogot, Kalideres, dll). Biaya antar menyesuaikan jarak.',
+  },
+  {
+    question: 'Apakah RMC menyediakan hotel transit?',
+    answer:
+      'Ya. Selain rental motor, RMC juga menyediakan layanan hotel transit untuk memudahkan perjalanan Anda di area Cengkareng / Bandara Soetta. Tanya ketersediaan via WhatsApp admin.',
   },
   {
     question: 'Bagaimana kebijakan bahan bakarnya?',

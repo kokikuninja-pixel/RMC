@@ -81,7 +81,7 @@ export default function CTA() {
                 }`}
                 style={{ transitionDelay: '300ms' }}
               >
-                Pesan skuter Anda dalam hitungan menit dan mulailah menjelajah hari ini. Kebebasan hanya dengan sekali klik. Bergabunglah dengan ribuan pengendara yang bahagia!
+                Pesan skuter Anda dalam hitungan menit. Cocok untuk mendarat di Soetta, kerja di Cengkareng, atau liburan singkat — RMC siap antar unit ke lokasi Anda.
               </p>
 
               {/* CTA Buttons */}
