@@ -15,8 +15,7 @@ export const rmcBrand: BrandConfig = {
     'Sewa motor di Cengkareng? RMC solusinya. Armada terbaru (Vario, Scoopy, Aerox), harga murah. Syarat mudah, gratis helm & jas hujan. Rental motor terdekat dari Bandara Soekarno-Hatta. Kami juga menyediakan layanan hotel transit.',
   siteUrl: 'https://rentalmotorbandarasoetta.com',
   whatsappNumber: '6285280745696',
-  // Owner: buat GTM container lalu pindahkan Google Ads (AW-17928051440) ke dalam GTM.
-  gtmId: '',
+  gtmId: 'GTM-MTS7J38X',
   adsId: 'AW-17928051440',
   logoPath: '/brands/rmc/logo-rmc.png',
   ogImagePath: '/brands/rmc/logo-rmc.png',
