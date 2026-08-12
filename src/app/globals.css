@@ -4,25 +4,26 @@
 
 @layer base {
   :root {
-    --background: 43 67% 96%;
-    --foreground: 80 24% 9%;
-    --card: 0 0% 100%;
-    --card-foreground: 80 24% 9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 80 24% 9%;
-    --primary: 43 100% 54%;
-    --primary-foreground: 80 24% 9%;
-    --secondary: 43 67% 96%;
-    --secondary-foreground: 80 24% 9%;
-    --muted: 43 33% 91%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 43 100% 54%;
-    --accent-foreground: 80 24% 9%;
+    /* RMC logo palette: cream + black + gold yellow */
+    --background: 60 53% 94%;
+    --foreground: 0 0% 4%;
+    --card: 60 40% 98%;
+    --card-foreground: 0 0% 4%;
+    --popover: 60 40% 98%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 48.5 93.7% 56.5%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 60 30% 90%;
+    --secondary-foreground: 0 0% 4%;
+    --muted: 60 25% 90%;
+    --muted-foreground: 0 0% 35%;
+    --accent: 48.5 93.7% 56.5%;
+    --accent-foreground: 0 0% 4%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 43 33% 91%;
-    --input: 43 33% 91%;
-    --ring: 43 100% 54%;
+    --border: 60 20% 85%;
+    --input: 60 20% 85%;
+    --ring: 48.5 93.7% 56.5%;
     --radius: 0.625rem;
     
     --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -95,10 +96,10 @@
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(255, 186, 18, 0.4);
+    box-shadow: 0 0 0 0 rgba(248, 208, 40, 0.45);
   }
   50% {
-    box-shadow: 0 0 20px 10px rgba(255, 186, 18, 0.2);
+    box-shadow: 0 0 20px 10px rgba(248, 208, 40, 0.22);
   }
 }
 
@@ -148,7 +149,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(44, 100%, 45%);
+  background: hsl(48.5, 93.7%, 48%);
 }
 
 /* Reduced motion support */
@@ -171,15 +172,15 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Selection color */
+/* Selection color — RMC gold */
 ::selection {
-  background-color: rgba(255, 186, 18, 0.3);
-  color: #151c0d;
+  background-color: rgba(248, 208, 40, 0.35);
+  color: #0a0a0a;
 }
 
 /* Focus visible styles */
 *:focus-visible {
-  outline: 2px solid #ffba12;
+  outline: 2px solid #F8D028;
   outline-offset: 2px;
 }
 
@@ -217,9 +218,9 @@ html {
   transform: scale(1.1);
 }
 
-/* Text gradient */
+/* Text gradient — RMC gold */
 .text-gradient {
-  background: linear-gradient(135deg, #ffba12 0%, #f59e0b 100%);
+  background: linear-gradient(135deg, #F8D028 0%, #E8B008 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -244,7 +245,7 @@ html {
   left: 50%;
   width: 0;
   height: 2px;
-  background-color: #ffba12;
+  background-color: #F8D028;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   transform: translateX(-50%);
 }

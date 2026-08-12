@@ -77,16 +77,17 @@ export const rmcBrand: BrandConfig = {
     mapsEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.97!2d106.6579603!3d-6.1345914!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6a033dffdbd753%3A0x14641409592ed445!2sRMC%20Rental%20Motor%20Cengkareng!5e0!3m2!1sid!2sid!4v1!5m2!1sid!2sid',
   },
-  // Keep RMB visual system first (Ads parity). Recolor later if needed.
+  // Palette sampled from public/brands/rmc/logo-rmc.png
+  // Black #0A0A0A · Cream #F8F8E8 · Gold #F8D028
   theme: {
-    background: '43 67% 96%',
-    foreground: '80 24% 9%',
-    primary: '43 100% 54%',
-    primaryForeground: '80 24% 9%',
-    muted: '43 33% 91%',
-    mutedForeground: '0 0% 40%',
-    border: '43 33% 91%',
-    ring: '43 100% 54%',
+    background: '60 53% 94%',
+    foreground: '0 0% 4%',
+    primary: '48.5 93.7% 56.5%',
+    primaryForeground: '0 0% 4%',
+    muted: '60 25% 90%',
+    mutedForeground: '0 0% 35%',
+    border: '60 20% 85%',
+    ring: '48.5 93.7% 56.5%',
     radius: '0.625rem',
     fontSans: 'Inter',
     fontDisplay: 'Plus Jakarta Sans',
