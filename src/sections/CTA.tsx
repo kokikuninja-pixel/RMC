@@ -128,9 +128,9 @@ export default function CTA() {
                     {[1, 2, 3, 4].map((i) => (
                       <div
                         key={i}
-                        className="w-8 h-8 rounded-full bg-primary/30 border-2 border-foreground flex items-center justify-center"
+                        className="w-8 h-8 rounded-full bg-background/20 border-2 border-foreground flex items-center justify-center"
                       >
-                        <Users className="w-4 h-4 text-primary" />
+                        <Users className="w-4 h-4 text-background" />
                       </div>
                     ))}
                   </div>
@@ -139,7 +139,7 @@ export default function CTA() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Star className="w-5 h-5 text-primary fill-primary" />
+                  <Star className="w-5 h-5 text-background fill-background" />
                   <span className="text-background/70 text-sm">
                     Peringkat 4.9/5 (2000+ Ulasan)
                   </span>
