@@ -52,7 +52,7 @@ export const rmcBrand: BrandConfig = {
   ],
   promoPopup: {
     enabled: true,
-    delayMs: 12000,
+    delayMs: 30000,
     eyebrow: 'Unit terbatas hari ini',
     title: 'Pesan sekarang, keburu kehabisan!',
     description:

@@ -33,7 +33,7 @@ export default function CTA() {
     <section
       id="kontak"
       ref={sectionRef}
-      className="relative w-full py-20 lg:py-32 bg-muted overflow-hidden"
+      className="relative w-full py-16 lg:py-24 bg-muted overflow-hidden"
     >
       <div className="w-full px-4 sm:px-6 lg:px-12 xl:px-20">
         <div
@@ -105,7 +105,7 @@ export default function CTA() {
                 <Button asChild
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto h-12 border-2 border-background/30 text-background hover:bg-background hover:text-foreground transition-all duration-300 font-semibold sm:px-8 sm:py-6 text-base"
+                  className="w-full sm:w-auto h-12 border-2 border-background/30 bg-transparent text-background hover:bg-background hover:text-foreground transition-all duration-300 font-semibold sm:px-8 sm:py-6 text-base"
                 >
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="w-5 h-5 mr-2" />

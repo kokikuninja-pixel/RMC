@@ -23,7 +23,7 @@ export default function Hero() {
     <section
       id="home"
       ref={heroRef}
-      className="relative w-full overflow-hidden bg-background pt-4 md:pt-8 lg:min-h-screen lg:pt-20"
+      className="relative w-full overflow-hidden bg-background pt-4 md:pt-8 lg:pt-12 lg:pb-8"
     >
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-20 text-foreground md:opacity-30">
