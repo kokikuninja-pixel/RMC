@@ -70,7 +70,7 @@ export default function CTA() {
                 style={{ transitionDelay: '200ms' }}
               >
                 Siap untuk Turun{' '}
-                <span className="text-primary">ke Jalan?</span>
+                <span className="text-background/60">ke Jalan?</span>
               </h2>
 
               <p
@@ -95,7 +95,7 @@ export default function CTA() {
               >
                 <Button asChild
                   size="lg"
-                  className="w-full sm:w-auto h-12 bg-primary text-primary-foreground hover:bg-background hover:text-foreground transition-all duration-300 font-semibold sm:px-8 sm:py-6 text-base group sm:animate-pulse-glow"
+                  className="w-full sm:w-auto h-12 bg-background text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-semibold sm:px-8 sm:py-6 text-base group sm:animate-pulse-glow"
                 >
                   <Link href="/#pesan">
                     Sewa Sekarang
