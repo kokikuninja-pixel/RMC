@@ -23,10 +23,10 @@ export function MotorCard({ motor }: MotorCardProps) {
       transition={{ duration: 0.5 }}
       className="h-full"
     >
-      <Card className="overflow-hidden h-full flex flex-col bg-card border hover:border-primary/50 transition-all duration-300 shadow-lg hover:shadow-primary/20 hover:-translate-y-1.5">
+      <Card className="overflow-hidden rounded-2xl h-full flex flex-col bg-card border hover:border-primary/50 transition-all duration-300 shadow-md hover:shadow-primary/20 hover:-translate-y-1.5">
         <CardHeader className="p-0">
           <motion.div 
-            className="aspect-[4/3] relative p-4"
+            className="aspect-[4/3] relative p-4 bg-gradient-to-b from-primary/10 to-transparent"
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           >

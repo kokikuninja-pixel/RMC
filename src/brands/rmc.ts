@@ -52,7 +52,7 @@ export const rmcBrand: BrandConfig = {
   ],
   promoPopup: {
     enabled: true,
-    delayMs: 12000,
+    delayMs: 30000,
     eyebrow: 'Unit terbatas hari ini',
     title: 'Pesan sekarang, keburu kehabisan!',
     description:
@@ -82,12 +82,12 @@ export const rmcBrand: BrandConfig = {
   theme: {
     background: '60 53% 94%',
     foreground: '0 0% 4%',
-    primary: '48.5 93.7% 56.5%',
-    primaryForeground: '0 0% 4%',
+    primary: '0 0% 6%',
+    primaryForeground: '0 0% 100%',
     muted: '60 25% 90%',
     mutedForeground: '0 0% 35%',
     border: '60 20% 85%',
-    ring: '48.5 93.7% 56.5%',
+    ring: '0 0% 6%',
     radius: '0.625rem',
     fontSans: 'Inter',
     fontDisplay: 'Plus Jakarta Sans',

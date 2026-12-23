@@ -33,7 +33,7 @@ export default function CTA() {
     <section
       id="kontak"
       ref={sectionRef}
-      className="relative w-full py-20 lg:py-32 bg-muted overflow-hidden"
+      className="relative w-full py-16 lg:py-24 bg-muted overflow-hidden"
     >
       <div className="w-full px-4 sm:px-6 lg:px-12 xl:px-20">
         <div
@@ -70,7 +70,7 @@ export default function CTA() {
                 style={{ transitionDelay: '200ms' }}
               >
                 Siap untuk Turun{' '}
-                <span className="text-primary">ke Jalan?</span>
+                <span className="text-background/60">ke Jalan?</span>
               </h2>
 
               <p
@@ -95,7 +95,7 @@ export default function CTA() {
               >
                 <Button asChild
                   size="lg"
-                  className="w-full sm:w-auto h-12 bg-primary text-primary-foreground hover:bg-background hover:text-foreground transition-all duration-300 font-semibold sm:px-8 sm:py-6 text-base group sm:animate-pulse-glow"
+                  className="w-full sm:w-auto h-12 bg-background text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-semibold sm:px-8 sm:py-6 text-base group sm:animate-pulse-glow"
                 >
                   <Link href="/#pesan">
                     Sewa Sekarang
@@ -105,7 +105,7 @@ export default function CTA() {
                 <Button asChild
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto h-12 border-2 border-background/30 text-background hover:bg-background hover:text-foreground transition-all duration-300 font-semibold sm:px-8 sm:py-6 text-base"
+                  className="w-full sm:w-auto h-12 border-2 border-background/30 bg-transparent text-background hover:bg-background hover:text-foreground transition-all duration-300 font-semibold sm:px-8 sm:py-6 text-base"
                 >
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="w-5 h-5 mr-2" />
@@ -128,9 +128,9 @@ export default function CTA() {
                     {[1, 2, 3, 4].map((i) => (
                       <div
                         key={i}
-                        className="w-8 h-8 rounded-full bg-primary/30 border-2 border-foreground flex items-center justify-center"
+                        className="w-8 h-8 rounded-full bg-background/20 border-2 border-foreground flex items-center justify-center"
                       >
-                        <Users className="w-4 h-4 text-primary" />
+                        <Users className="w-4 h-4 text-background" />
                       </div>
                     ))}
                   </div>
@@ -139,7 +139,7 @@ export default function CTA() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Star className="w-5 h-5 text-primary fill-primary" />
+                  <Star className="w-5 h-5 text-background fill-background" />
                   <span className="text-background/70 text-sm">
                     Peringkat 4.9/5 (2000+ Ulasan)
                   </span>

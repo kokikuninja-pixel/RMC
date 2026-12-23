@@ -37,7 +37,7 @@ export default function Fleet() {
     <section
       id="armada"
       ref={sectionRef}
-      className="relative w-full py-14 sm:py-20 lg:py-32 bg-muted/50 overflow-hidden"
+      className="relative w-full py-14 sm:py-16 lg:py-24 bg-muted/50 overflow-hidden"
     >
       {/* Background Decoration */}
       <div className="absolute top-20 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />

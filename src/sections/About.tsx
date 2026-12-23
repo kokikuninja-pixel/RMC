@@ -77,7 +77,7 @@ export default function About() {
     <section
       id="tentang-kami"
       ref={sectionRef}
-      className="relative w-full py-20 lg:py-32 bg-muted overflow-hidden"
+      className="relative w-full py-16 lg:py-24 bg-muted overflow-hidden"
     >
       <div className="w-full px-4 sm:px-6 lg:px-12 xl:px-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
